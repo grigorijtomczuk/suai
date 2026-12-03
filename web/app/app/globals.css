@@ -66,6 +66,11 @@ input {
   font: inherit;
 }
 
+img,
+video {
+  max-width: 100%;
+}
+
 button {
   color: inherit;
 }

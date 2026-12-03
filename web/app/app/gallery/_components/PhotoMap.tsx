@@ -10,6 +10,7 @@ type Placemark = { events: {
   remove: (event: "click", listener: () => void) => void;
 } };
 type MapInstance = {
+  container: { fitToViewport: () => void };
   geoObjects: { add: (mark: Placemark) => void };
   destroy: () => void;
 };
@@ -75,16 +76,32 @@ export default function PhotoMap({ quests, onSelect }: {
   onSelect: (quest: Quest) => void;
 }) {
   const container = useRef<HTMLDivElement>(null);
+  const [nearViewport, setNearViewport] = useState(false);
   const [status, setStatus] = useState(key ? "loading" : "unavailable");
 
   useEffect(() => {
     const element = container.current;
-    if (!key || !element || quests.length === 0) return;
+    if (!key || !element) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setNearViewport(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: "160px" });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const element = container.current;
+    if (!key || !element || !nearViewport || quests.length === 0) return;
     let active = true;
     let map: MapInstance | undefined;
+    let resize: ResizeObserver | undefined;
     const removeListeners: (() => void)[] = [];
 
     function destroy() {
+      resize?.disconnect();
       removeListeners.splice(0).forEach((remove) => remove());
       map?.destroy();
       map = undefined;
@@ -97,6 +114,9 @@ export default function PhotoMap({ quests, onSelect }: {
         zoom: 13,
         controls: ["zoomControl"],
       }, { suppressMapOpenBlock: true });
+
+      resize = new ResizeObserver(() => map?.container.fitToViewport());
+      resize.observe(element);
 
       for (const quest of quests) {
         const mark = new api.Placemark(
@@ -120,12 +140,12 @@ export default function PhotoMap({ quests, onSelect }: {
       active = false;
       destroy();
     };
-  }, [quests, onSelect]);
+  }, [quests, onSelect, nearViewport]);
 
   return (
-    <div className={styles.frame} aria-busy={status === "loading"}>
+    <div className={styles.frame} aria-busy={nearViewport && status === "loading"}>
       {key && status !== "error" && (
-        <div ref={container} className={styles.map} aria-label="Расположение квестов на карте" />
+        <div ref={container} className={styles.map} role="group" aria-label="Расположение квестов на карте" />
       )}
       {status !== "ready" && (
         <p className={styles.message} role="status">

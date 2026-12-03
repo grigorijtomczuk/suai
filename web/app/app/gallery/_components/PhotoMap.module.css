@@ -2,10 +2,10 @@
   position: relative;
   overflow: hidden;
   border: var(--stroke);
-  border-radius: var(--radius);
+  border-radius: clamp(10px, 2vw, var(--radius));
   background: var(--surface);
 }
-.map { height: clamp(280px, 55vh, 500px); }
+.map { height: clamp(280px, 55dvh, 500px); }
 .message { padding: clamp(16px, 3vw, 26px); font-weight: 800; }
 .map + .message {
   position: absolute;

@@ -24,17 +24,19 @@
 .quickLink + .trigger { margin-inline-start: 0; }
 .trigger:hover { background: var(--paper); }
 .dialog {
+  --gutter: clamp(8px, 2vw, 18px);
   position: fixed;
-  inset: 12px 12px 12px auto;
-  width: min(390px, calc(100% - 24px));
+  inset: var(--gutter) var(--gutter) var(--gutter) auto;
+  width: min(390px, calc(100% - 2 * var(--gutter)));
   max-width: none;
-  max-height: calc(100dvh - 24px);
+  max-height: calc(100dvh - 2 * var(--gutter));
   margin: 0;
   background: var(--paper);
   color: var(--ink);
   border: var(--stroke);
   border-radius: var(--radius);
   overscroll-behavior: contain;
+  overflow-y: auto;
 }
 .dialog::backdrop { background: rgb(20 20 19 / 72%); }
 .panel { padding: clamp(16px, 4vw, 28px); }
@@ -47,8 +49,10 @@
 }
 .account strong { overflow-wrap: anywhere; min-width: 0; }
 .links { display: grid; margin-block: 20px; border-block: 2px solid var(--ink); }
-.links a { padding: 10px 12px; font-weight: 800; }
-.links a:hover { background: var(--coral-soft); }
+.links a { min-height: 44px; padding: 10px 12px; font-weight: 800; }
+@media (hover: hover) and (pointer: fine) {
+  .links a:hover { background: var(--coral-soft); }
+}
 .links a[aria-current] { background: var(--accent); }
 @media (max-width: 430px) {
   .quickLink { display: none; }

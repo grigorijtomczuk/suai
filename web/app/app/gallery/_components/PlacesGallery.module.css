@@ -1,7 +1,7 @@
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-  gap: clamp(18px, 3vw, 30px);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 20px;
 }
 .card {
   display: flex;
@@ -14,16 +14,21 @@
   box-shadow: var(--shadow);
   cursor: pointer;
 }
-.card:hover { background: var(--accent); }
+@media (hover: hover) and (pointer: fine) {
+  .card:hover { background: var(--accent); }
+}
+.card:active { background: var(--accent); }
 .photo {
+  position: relative;
+  display: block;
   width: 100%;
-  height: auto;
   aspect-ratio: 3 / 2;
-  object-fit: cover;
+  overflow: hidden;
   border-radius: 13px 13px 0 0;
   border-bottom: var(--stroke);
 }
-.copy { display: grid; gap: 8px; padding: 16px 18px 20px; }
+.photo img { object-fit: cover; }
+.copy { display: grid; gap: 8px; padding: 16px 18px 20px; overflow-wrap: anywhere; }
 .copy strong { font-family: var(--font-display-stack); font-size: 1.15rem; }
 .mapSection { margin-top: clamp(48px, 8vw, 92px); }
 .mapSection h2 { margin-bottom: 20px; font-size: clamp(1.5rem, 3vw, 2.4rem); }
