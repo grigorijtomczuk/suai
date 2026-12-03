@@ -1,0 +1,29 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: clamp(18px, 3vw, 30px);
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  text-align: start;
+  border: var(--stroke);
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+}
+.card:hover { background: var(--accent); }
+.photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 13px 13px 0 0;
+  border-bottom: var(--stroke);
+}
+.copy { display: grid; gap: 8px; padding: 16px 18px 20px; }
+.copy strong { font-family: var(--font-display-stack); font-size: 1.15rem; }
+.mapSection { margin-top: clamp(48px, 8vw, 92px); }
+.mapSection h2 { margin-bottom: 20px; font-size: clamp(1.5rem, 3vw, 2.4rem); }

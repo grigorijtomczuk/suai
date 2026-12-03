@@ -1,0 +1,29 @@
+.dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(720px, calc(100% - 28px));
+  max-width: none;
+  max-height: calc(100dvh - 28px);
+  padding: 0;
+  color: var(--ink);
+  background: var(--surface);
+  border: var(--stroke);
+  border-radius: var(--radius);
+  overscroll-behavior: contain;
+}
+.dialog::backdrop { background: rgb(20 20 19 / 76%); }
+.panel { padding: clamp(14px, 4vw, 26px); display: grid; gap: 12px; }
+.heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.heading h2 { font-size: clamp(1.15rem, 3.4vw, 1.8rem); }
+.photo {
+  display: block;
+  width: 100%;
+  height: clamp(160px, 40dvh, 360px);
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: var(--stroke);
+}
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.actions button { margin: 0; }
+.address, .note { color: var(--muted); font-size: .95rem; }

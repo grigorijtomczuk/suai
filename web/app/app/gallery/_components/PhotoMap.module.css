@@ -1,0 +1,17 @@
+.frame {
+  position: relative;
+  overflow: hidden;
+  border: var(--stroke);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.map { height: clamp(280px, 55vh, 500px); }
+.message { padding: clamp(16px, 3vw, 26px); font-weight: 800; }
+.map + .message {
+  position: absolute;
+  inset: auto 12px 12px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-sm);
+  pointer-events: none;
+}
