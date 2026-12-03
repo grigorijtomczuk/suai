@@ -9,18 +9,17 @@ export default function StartPage() {
       <section className="hero">
         <div className="hero__content container">
           <div className="hero__copy">
-            <p className="eyebrow">Город становится приключением</p>
             <h1>
               Найдите квест,
               <span> который запомнится.</span>
             </h1>
             <p className="hero__description">
-              QuestCity объединяет городские квесты в одном интерфейсе, чтобы
-              вы могли сравнить сюжеты, сложность и формат игры без долгих
-              поисков.
+              Детективы, мистика и городские экспедиции в одном каталоге.
+              Сравните сюжеты, сложность и формат — и выбирайте приключение на
+              вечер.
             </p>
             <Link className="primary-link" href="/quests">
-              Смотреть квесты <span aria-hidden="true">↗</span>
+              Смотреть квесты <span aria-hidden="true">→</span>
             </Link>
           </div>
 
@@ -33,18 +32,14 @@ export default function StartPage() {
               priority
               sizes="(max-width: 820px) 100vw, 42vw"
             />
-            <figcaption>
-              <span>Подберите приключение</span>
-              Для друзей, пары или всей семьи
-            </figcaption>
+            <figcaption>Для друзей, пары или всей семьи</figcaption>
           </figure>
         </div>
       </section>
 
       <section className="features container" aria-labelledby="features-title">
         <div className="section-heading">
-          <p className="eyebrow">Возможности</p>
-          <h2 id="features-title">Всё нужное для выбора — в одном месте</h2>
+          <h2 id="features-title">Всё для выбора — в одном месте</h2>
           <p>
             Детектив, мистика или городское приключение — сравните варианты и
             найдите сценарий для своей команды.
@@ -54,31 +49,30 @@ export default function StartPage() {
         {/* Один компонент получает разные данные через типизированные props. */}
         <div className="feature-grid">
           <FeatureCard
+            tone="accent"
             title="Каталог квестов"
-            description="Изучайте сюжеты и основные параметры каждого приключения."
+            description="Сюжет, жанр и главные параметры каждого приключения на одной карточке."
           />
           <FeatureCard
-            title="Честное сравнение"
-            description="Сопоставляйте жанр, сложность, длительность и размер команды."
+            tone="coral"
+            title="Параметры игры"
+            description="Сравните сложность, длительность и размер команды."
           />
           <FeatureCard
+            tone="plain"
             title="Личный кабинет"
-            description="Используйте демонстрационный профиль, чтобы познакомиться с сервисом."
+            description="Войдите, чтобы открыть свой профиль."
           />
         </div>
       </section>
 
       <section className="mission container" aria-labelledby="mission-title">
-        <p className="mission__index">01</p>
-        <div>
-          <p className="eyebrow">Зачем нужен QuestCity</p>
-          <h2 id="mission-title">
-            Меньше времени на поиск. Больше — на впечатления.
-          </h2>
-        </div>
+        <h2 id="mission-title">
+          Меньше времени на поиск. Больше — на впечатления.
+        </h2>
         <p>
-          Сервис собирает важную информацию о квестах рядом, чтобы выбор
-          следующего приключения был быстрым и понятным.
+          Вся важная информация о квестах собрана рядом, чтобы выбор следующего
+          приключения занимал минуты, а не вечер.
         </p>
       </section>
 

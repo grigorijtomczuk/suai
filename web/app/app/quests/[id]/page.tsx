@@ -24,7 +24,7 @@ export default async function QuestPage({
   return (
     <main className="inner-page quest-detail">
       <section className="page-intro container">
-        <p className="eyebrow">{quest.genre}</p>
+        <p className="tag">{quest.genre}</p>
         <h1>{quest.title}</h1>
         <p>{quest.summary}</p>
       </section>
@@ -48,7 +48,7 @@ export default async function QuestPage({
             <dd>{quest.address}</dd>
           </div>
         </dl>
-        <Link className="text-link" href="/quests">
+        <Link className="secondary-link" href="/quests">
           <span aria-hidden="true">←</span> Вернуться к каталогу
         </Link>
       </section>

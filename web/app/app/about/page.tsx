@@ -7,46 +7,38 @@ const selectionTips = [
   "Уровень сложности",
   "Продолжительность",
   "Расположение",
-  "Возрастные ограничения",
 ];
 
 export default function AboutPage() {
   return (
     <main className="about-page">
       <section className="about-hero container">
-        <p className="eyebrow">О сервисе</p>
-        <h1>Мы собираем городские приключения на одной карте.</h1>
+        <h1>О QuestCity</h1>
         <p className="about-lead">
-          Один вечер может стать детективом, экспедицией или путешествием в
-          другую эпоху. QuestCity помогает выбрать подходящую историю без
-          долгих поисков по сайтам разных организаторов.
+          QuestCity — каталог городских квестов. Сравните жанр, сложность
+          и длительность перед тем, как выбрать игру.
         </p>
       </section>
 
       {/* Карточки группируют преимущества и ориентиры для выбора квеста. */}
       <section className="about-grid container" aria-label="Преимущества сервиса">
         <article className="about-card about-card--wide">
-          <p className="section-number">01</p>
-          <h2>Один сервис вместо десятка сайтов</h2>
+          <h2>Что есть в каталоге</h2>
           <p>
-            QuestCity объединяет предложения городских квестов и помогает
-            быстро сопоставить формат, атмосферу и условия участия. Всё важное
-            для выбора находится рядом и представлено в понятном виде.
+            В карточке каждого квеста есть описание сюжета, адрес площадки
+            и число игроков.
           </p>
         </article>
 
         <article className="about-card">
-          <p className="section-number">02</p>
           <h2>Приключение для вашей компании</h2>
-          <p className="entity-name">Ваш ход</p>
           <p>
-            Выбирайте камерную загадку для двоих, семейное приключение или
-            напряжённую игру для большой компании друзей.
+            Для двоих подойдут «Полуночный архив» и «Дом часовщика».
+            Если вас шестеро, присмотритесь к «Сигналу над Невой».
           </p>
         </article>
 
         <article className="about-card">
-          <p className="section-number">03</p>
           <h2>На что обратить внимание</h2>
           <ul className="section-list">
             {/* Текст пункта уникален, поэтому используется как стабильный key. */}
@@ -58,8 +50,8 @@ export default function AboutPage() {
       </section>
 
       <footer className="about-footer container">
-        <Link className="text-link" href="/start">
-          <span aria-hidden="true">←</span> Вернуться на главную
+        <Link className="primary-link" href="/quests">
+          Смотреть квесты <span aria-hidden="true">→</span>
         </Link>
       </footer>
     </main>

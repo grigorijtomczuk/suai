@@ -16,7 +16,8 @@ export default function LoginPage() {
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    if (!email.trim() || !email.includes("@")) {
+    const emailField = event.currentTarget.querySelector<HTMLInputElement>("#login-email");
+    if (!email.trim() || emailField?.validity.typeMismatch) {
       setError("Введите корректный email.");
       return;
     }
@@ -34,18 +35,11 @@ export default function LoginPage() {
   return (
     <main className="auth-page">
       <section className="auth-panel">
-        <div className="auth-panel__heading">
-          <p className="eyebrow">Возвращайтесь к приключениям</p>
-          <h1>Вход в QuestCity</h1>
-          <p>
-            Введите любые корректные демонстрационные данные, чтобы увидеть
-            состояние пользователя.
-          </p>
-        </div>
+        <h1>Вход в QuestCity</h1>
 
-        <p className="demo-warning">
-          Демонстрационный режим: данные не отправляются на сервер, пароль не
-          сохраняется, а состояние сбросится после обновления страницы.
+        <p className="beta-note">
+          <strong>Демо-режим.</strong> Используйте тестовые данные.
+          После обновления страницы нужно войти заново.
         </p>
 
         <form className="auth-form" onSubmit={handleSubmit} noValidate>

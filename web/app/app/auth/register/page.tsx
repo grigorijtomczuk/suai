@@ -23,7 +23,8 @@ export default function RegisterPage() {
       return;
     }
 
-    if (!email.trim() || !email.includes("@")) {
+    const emailField = event.currentTarget.querySelector<HTMLInputElement>("#register-email");
+    if (!email.trim() || emailField?.validity.typeMismatch) {
       setError("Введите корректный email.");
       return;
     }
@@ -46,18 +47,11 @@ export default function RegisterPage() {
   return (
     <main className="auth-page">
       <section className="auth-panel">
-        <div className="auth-panel__heading">
-          <p className="eyebrow">Начните исследовать город</p>
-          <h1>Создание профиля</h1>
-          <p>
-            Профиль существует только до обновления вкладки и нужен для
-            знакомства с интерфейсом.
-          </p>
-        </div>
+        <h1>Новый профиль</h1>
 
-        <p className="demo-warning">
-          Это прототип регистрации без базы данных, серверной сессии и проверки
-          прав доступа.
+        <p className="beta-note">
+          <strong>Демо-режим.</strong> Используйте тестовые данные.
+          Профиль исчезнет после обновления страницы.
         </p>
 
         <form className="auth-form" onSubmit={handleSubmit} noValidate>

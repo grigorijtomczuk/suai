@@ -6,19 +6,13 @@ export default function QuestsPage() {
   return (
     <main className="inner-page">
       <section className="page-intro container">
-        <p className="eyebrow">Каталог</p>
-        <h1>Выберите свою следующую историю</h1>
-        <p>
-          Три разных сценария — от неспешного знакомства с загадками до
-          сложной командной экспедиции.
-        </p>
+        <h1>Городские квесты</h1>
       </section>
 
       <section className="quest-grid container" aria-label="Каталог квестов">
-        {quests.map((quest, index) => (
+        {quests.map((quest) => (
           <article className="quest-card" key={quest.id}>
-            <p className="section-number">{String(index + 1).padStart(2, "0")}</p>
-            <p className="quest-card__genre">{quest.genre}</p>
+            <p className="tag">{quest.genre}</p>
             <h2>{quest.title}</h2>
             <p className="quest-card__summary">{quest.summary}</p>
             <dl className="quest-facts">
@@ -31,7 +25,7 @@ export default function QuestsPage() {
                 <dd>{quest.duration} минут</dd>
               </div>
             </dl>
-            <Link className="text-link" href={`/quests/${quest.id}`}>
+            <Link className="secondary-link" href={`/quests/${quest.id}`}>
               Подробнее <span aria-hidden="true">→</span>
             </Link>
           </article>

@@ -4,55 +4,56 @@ import Link from "next/link";
 
 import { useDemoAuth } from "@/app/providers/DemoAuthProvider";
 
+// Кабинет сам выбирает, что показать гостю и вошедшему пользователю.
 export default function CabinetPage() {
   const { user, logout } = useDemoAuth();
+
+  if (!user) {
+    return (
+      <main className="inner-page cabinet-page">
+        <section className="page-intro container">
+          <h1>Сначала войдите в профиль</h1>
+        </section>
+
+        <section className="profile-card profile-card--guest container">
+          <Link className="primary-link" href="/auth/login">
+            Войти <span aria-hidden="true">→</span>
+          </Link>
+          <p className="auth-switch">
+            Ещё нет профиля?{" "}
+            <Link href="/auth/register">Создать профиль</Link>
+          </p>
+        </section>
+      </main>
+    );
+  }
 
   return (
     <main className="inner-page cabinet-page">
       <section className="page-intro container">
-        <p className="eyebrow">Личный кабинет</p>
-        <h1>{user ? `Рады видеть, ${user.name}.` : "Сначала войдите в профиль."}</h1>
-        <p>
-          Кабинет демонстрирует условный интерфейс и не ограничивает доступ к
-          серверным данным.
-        </p>
+        <h1>Рады видеть, {user.name}!</h1>
       </section>
 
-      <section className="profile-card container">
-        {user ? (
-          <>
-            <p className="section-number">ДЕМО-ПРОФИЛЬ</p>
-            <dl className="profile-data">
-              <div>
-                <dt>Имя</dt>
-                <dd>{user.name}</dd>
-              </div>
-              <div>
-                <dt>Email</dt>
-                <dd>{user.email}</dd>
-              </div>
-            </dl>
-            <button className="primary-button" type="button" onClick={logout}>
-              Выйти
-            </button>
-          </>
-        ) : (
-          <>
-            <p>
-              Сейчас вы просматриваете QuestCity как гость. После
-              демонстрационного входа здесь появятся имя и email.
-            </p>
-            <Link className="primary-link" href="/auth/login">
-              Перейти ко входу <span aria-hidden="true">→</span>
-            </Link>
-          </>
-        )}
+      <section className="profile-card container" aria-label="Профиль">
+        <dl className="profile-data">
+          <div>
+            <dt>Имя</dt>
+            <dd>{user.name}</dd>
+          </div>
+          <div>
+            <dt>Email</dt>
+            <dd>{user.email}</dd>
+          </div>
+        </dl>
+        <div className="profile-actions">
+          <Link className="primary-link" href="/quests">
+            К квестам <span aria-hidden="true">→</span>
+          </Link>
+          <button className="ghost-button" type="button" onClick={logout}>
+            Выйти
+          </button>
+        </div>
       </section>
-
-      <p className="demo-warning container">
-        Демонстрационный вход не является аутентификацией, не создаёт сессию и
-        не обеспечивает авторизацию.
-      </p>
     </main>
   );
 }
