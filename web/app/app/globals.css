@@ -112,14 +112,6 @@ button:focus-visible {
   z-index: 20;
 }
 
-.app-header__inner {
-  min-height: 80px;
-  display: flex;
-  gap: 32px;
-  align-items: center;
-  justify-content: space-between;
-}
-
 .brand {
   font-family: var(--font-display-stack);
   font-size: 1.35rem;
@@ -129,68 +121,6 @@ button:focus-visible {
 
 .brand span {
   color: var(--accent);
-}
-
-.app-nav,
-.auth-nav {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-}
-
-.app-nav {
-  margin-left: auto;
-}
-
-.nav-link {
-  padding: 8px 16px;
-  border: 2px solid transparent;
-  border-radius: 999px;
-  font-size: 0.95rem;
-  font-weight: 800;
-  transition: border-color 160ms ease, background 160ms ease, color 160ms ease;
-}
-
-.nav-link:hover {
-  border-color: var(--paper);
-}
-
-.nav-link--active,
-.nav-link--active:hover {
-  color: var(--ink);
-  background: var(--accent);
-  border-color: var(--accent);
-}
-
-.auth-nav {
-  gap: 12px;
-  padding-left: 20px;
-  border-left: 2px solid rgba(251, 246, 233, 0.25);
-}
-
-.auth-nav__user {
-  max-width: 160px;
-  overflow: hidden;
-  font-weight: 800;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.nav-action {
-  padding: 6px 16px;
-  color: var(--ink);
-  background: var(--paper);
-  border: 2px solid var(--paper);
-  border-radius: 999px;
-  cursor: pointer;
-  font-size: 0.9rem;
-  font-weight: 800;
-  transition: background 160ms ease, border-color 160ms ease;
-}
-
-.nav-action:hover {
-  background: var(--coral);
-  border-color: var(--coral);
 }
 
 /* ---------- Кнопки и ссылки ---------- */
@@ -829,26 +759,6 @@ button:focus-visible {
     gap: 16px;
   }
 
-  .app-header__inner {
-    flex-wrap: wrap;
-    gap: 0 20px;
-    padding-block: 14px;
-  }
-
-  .app-nav {
-    order: 3;
-    width: 100%;
-    margin-top: 12px;
-    padding-top: 12px;
-    flex-wrap: wrap;
-    gap: 4px;
-    border-top: 2px solid rgba(251, 246, 233, 0.2);
-  }
-
-  .auth-nav {
-    margin-left: auto;
-  }
-
   .quest-card {
     min-height: 0;
   }
@@ -891,24 +801,6 @@ button:focus-visible {
 
   .app-header {
     position: relative;
-  }
-
-  .app-header__inner {
-    width: min(100% - 32px, 1180px);
-  }
-
-  .nav-link {
-    padding: 9px 10px;
-    white-space: nowrap;
-  }
-
-  .auth-nav {
-    gap: 6px;
-    padding-left: 8px;
-  }
-
-  .auth-nav__user {
-    max-width: 64px;
   }
 
   .auth-panel {

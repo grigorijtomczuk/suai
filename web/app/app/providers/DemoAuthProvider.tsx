@@ -9,7 +9,7 @@ import {
 } from "react";
 
 // В контексте хранится только отображаемая информация учебного пользователя.
-export type DemoUser = {
+type DemoUser = {
   name: string;
   email: string;
 };
