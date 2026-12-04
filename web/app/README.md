@@ -34,3 +34,26 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Local PostgreSQL for Lab 5
+
+Copy `.env.example` to `.env`. Replace the administrator and application
+password placeholders with two different local passwords. Use the same
+application password in `DATABASE_URL`, percent-encoding it there if needed.
+Set `NEXT_PUBLIC_YANDEX_MAPS_API_KEY` in the same `.env` to enable the map.
+
+From this directory, run:
+
+```sh
+docker compose up -d --wait
+npm ci
+npm run prisma:validate
+npm run prisma:generate
+npm run db:check
+```
+
+Compose binds PostgreSQL to `127.0.0.1:5432` and initializes the
+`questcity` database with the non-administrative owner `questcity_app`.
+Initialization runs only on a fresh Docker data volume. For an existing
+volume, changing the local variables alone does not change PostgreSQL passwords.
+Lab 5 tests the connection and generates the client without creating tables.

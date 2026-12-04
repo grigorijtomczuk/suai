@@ -1,0 +1,13 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Used only to verify client generation. Lab 5 creates no physical tables.
+model SetupCheck {
+  id Int @id
+}
