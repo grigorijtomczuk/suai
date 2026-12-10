@@ -1,0 +1,89 @@
+[
+  {
+    "resolution": [
+      960,
+      540
+    ],
+    "format": "YCbCr422_960x540",
+    "frames": 150,
+    "timestampFPS": 30.501367153412065,
+    "effectiveFPS": 30.240725473731636,
+    "estimatedGaps": 1,
+    "frameNumberGaps": 0,
+    "maxIntervalMs": 50.070285797119141,
+    "maxBacklog": 11,
+    "medianMs": 0.607,
+    "p95Ms": 4.4742479166666618,
+    "p95DisplayMs": 42.977124999999965,
+    "p95CombinedMs": 47.797341666666647,
+    "medianArea": [
+      0.057484567901234566,
+      0.022762345679012346,
+      0.00945216049382716
+    ],
+    "sampleArea": [
+      0.32310956790123457,
+      0.2197145061728395,
+      0.1548996913580247
+    ],
+    "sampleFrame": 41
+  },
+  {
+    "resolution": [
+      1280,
+      720
+    ],
+    "format": "YCbCr422_1280x720",
+    "frames": 150,
+    "timestampFPS": 30.214845550945135,
+    "effectiveFPS": 30.029398503758891,
+    "estimatedGaps": 0,
+    "frameNumberGaps": 0,
+    "maxIntervalMs": 38.53607177734375,
+    "maxBacklog": 33,
+    "medianMs": 1.14725,
+    "p95Ms": 3.9223270833333315,
+    "p95DisplayMs": 91.803147916666632,
+    "p95CombinedMs": 94.785837499999971,
+    "medianArea": [
+      1.9701605902777777,
+      1.1853298611111112,
+      0.74359809027777779
+    ],
+    "sampleArea": [
+      4.1844618055555554,
+      3.2145182291666665,
+      2.5021701388888888
+    ],
+    "sampleFrame": 95
+  },
+  {
+    "resolution": [
+      1920,
+      1080
+    ],
+    "format": "YCbCr422_1920x1080",
+    "frames": 150,
+    "timestampFPS": 30.341618681096097,
+    "effectiveFPS": 29.866425400233307,
+    "estimatedGaps": 2,
+    "frameNumberGaps": 0,
+    "maxIntervalMs": 79.110145568847656,
+    "maxBacklog": 87,
+    "medianMs": 2.9841666666666669,
+    "p95Ms": 5.3653208333333327,
+    "p95DisplayMs": 114.14737083333331,
+    "p95CombinedMs": 117.3358270833333,
+    "medianArea": [
+      1.2509162808641976,
+      0.6928530092592593,
+      0.42462384259259262
+    ],
+    "sampleArea": [
+      2.1220100308641974,
+      1.2582465277777777,
+      0.79123263888888884
+    ],
+    "sampleFrame": 98
+  }
+]
