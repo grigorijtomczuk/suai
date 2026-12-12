@@ -1,0 +1,1129 @@
+{
+  "server": "8.0.46",
+  "counts": {
+    "City": 2,
+    "District": 14,
+    "Street": 284,
+    "BuildingSeries": 6,
+    "Agent": 200,
+    "Apartment": 240000,
+    "Room": 608550,
+    "Sale": 240000,
+    "Active": 19979
+  },
+  "repeats": 5,
+  "modes": {
+    "before": {
+      "A": {
+        "rows": 171,
+        "result_sha256": "9224a7a19121640fc47dc8728360be0af37553f528afc62ae8cf18a57daaaa88",
+        "sample_rows": [
+          "1009\tУлица 1-13\t4\t1010\t43.84\t5880741.44",
+          "1289\tУлица 1-13\t5\t1290\t35.24\t4188661.64",
+          "1569\tУлица 1-13\t6\t1570\t38.64\t4736529.84",
+          "4257\tУлица 1-5\t16\t4258\t44.88\t5569293.84",
+          "4537\tУлица 1-5\t17\t4538\t36.28\t4637055.64",
+          "7505\tУлица 1-17\t27\t7506\t45.92\t6109426.40",
+          "7785\tУлица 1-17\t28\t7786\t37.32\t4394989.80",
+          "10473\tУлица 1-9\t38\t10474\t43.56\t5195706.12",
+          "10753\tУлица 1-9\t39\t10754\t34.96\t4299975.12",
+          "11033\tУлица 1-9\t40\t11034\t38.36\t4860864.12",
+          "13721\tУлица 1-1\t50\t13722\t44.60\t5719013.40",
+          "14001\tСеверная\t51\t14002\t36.00\t4750164.00"
+        ],
+        "samples": [
+          {
+            "elapsed_ms": 16.9306,
+            "rows_examined": 25900
+          },
+          {
+            "elapsed_ms": 33.7491,
+            "rows_examined": 25900
+          },
+          {
+            "elapsed_ms": 14.3351,
+            "rows_examined": 25900
+          },
+          {
+            "elapsed_ms": 14.2063,
+            "rows_examined": 25900
+          },
+          {
+            "elapsed_ms": 14.1771,
+            "rows_examined": 25900
+          }
+        ],
+        "median_elapsed_ms": 14.335,
+        "median_examined": 25900,
+        "plan": [
+          "-> Sort: a.apartment_id  (actual time=17.6..17.6 rows=171 loops=1)",
+          "    -> Stream results  (cost=4482 rows=221) (actual time=0.978..17.5 rows=171 loops=1)",
+          "        -> Nested loop inner join  (cost=4482 rows=221) (actual time=0.968..17.5 rows=171 loops=1)",
+          "            -> Nested loop inner join  (cost=3708 rows=2211) (actual time=0.907..12.6 rows=4286 loops=1)",
+          "                -> Nested loop inner join  (cost=2934 rows=2211) (actual time=0.894..10.6 rows=4286 loops=1)",
+          "                    -> Filter: ((d.`name` = 'Московский') and (d.city_id = 1))  (cost=1.65 rows=1.2) (actual time=0.0186..0.0271 rows=1 loops=1)",
+          "                        -> Table scan on d  (cost=1.65 rows=14) (actual time=0.0155..0.0198 rows=14 loops=1)",
+          "                    -> Filter: (a.rooms = 1)  (cost=754 rows=1843) (actual time=0.875..10.3 rows=4286 loops=1)",
+          "                        -> Index lookup on a using district_id (district_id=d.district_id)  (cost=754 rows=18428) (actual time=0.872..9.72 rows=17143 loops=1)",
+          "                -> Single-row index lookup on st using PRIMARY (street_id=a.street_id)  (cost=0.25 rows=1) (actual time=351e-6..372e-6 rows=1 loops=4286)",
+          "            -> Filter: (s.sold_on is null)  (cost=0.25 rows=0.1) (actual time=0.00107..0.00107 rows=0.0399 loops=4286)",
+          "                -> Single-row index lookup on s using PRIMARY (apartment_id=a.apartment_id)  (cost=0.25 rows=1) (actual time=945e-6..966e-6 rows=1 loops=4286)"
+        ]
+      },
+      "B": {
+        "rows": 5148,
+        "result_sha256": "6fa5e52c47e29d1202b9bad4441d207582f136eb6faa1e1336c36634b61c6f47",
+        "sample_rows": [
+          "1\tЮжная\tМосковский\t1\t2",
+          "2\tЮжная\tКировский\t1\t3",
+          "3\tЮжная\tНевский\t1\t4",
+          "4\tЮжная\tФрунзенский\t1\t5",
+          "5\tЮжная\tВыборгский\t1\t6",
+          "6\tЮжная\tПриморский\t1\t7",
+          "7\tЮжная\tКалининский\t1\t8",
+          "8\tЮжная\tКрасногвардейский\t1\t9",
+          "9\tЮжная\tЦентральный\t1\t10",
+          "10\tЮжная\tПетроградский\t1\t11",
+          "11\tЮжная\tВасилеостровский\t1\t12",
+          "12\tЮжная\tАдмиралтейский\t1\t13"
+        ],
+        "samples": [
+          {
+            "elapsed_ms": 296.2241,
+            "rows_examined": 421970
+          },
+          {
+            "elapsed_ms": 300.2303,
+            "rows_examined": 421970
+          },
+          {
+            "elapsed_ms": 265.9023,
+            "rows_examined": 421970
+          },
+          {
+            "elapsed_ms": 269.8677,
+            "rows_examined": 421970
+          },
+          {
+            "elapsed_ms": 262.7625,
+            "rows_examined": 421970
+          }
+        ],
+        "median_elapsed_ms": 269.868,
+        "median_examined": 421970,
+        "plan": [
+          "-> Sort: a.apartment_id  (actual time=408..408 rows=5148 loops=1)",
+          "    -> Stream results  (cost=48e+6 rows=58e+6) (actual time=146..406 rows=5148 loops=1)",
+          "        -> Nested loop inner join  (cost=48e+6 rows=58e+6) (actual time=146..405 rows=5148 loops=1)",
+          "            -> Nested loop inner join  (cost=139485 rows=199229) (actual time=0.191..202 rows=205716 loops=1)",
+          "                -> Nested loop inner join  (cost=69755 rows=199229) (actual time=0.186..160 rows=205716 loops=1)",
+          "                    -> Index lookup on st using city_id (city_id=1)  (cost=25 rows=242) (actual time=0.0531..0.28 rows=242 loops=1)",
+          "                    -> Index lookup on a using street_id (street_id=st.street_id)  (cost=206 rows=823) (actual time=0.0864..0.624 rows=850 loops=242)",
+          "                -> Single-row index lookup on d using PRIMARY (district_id=a.district_id)  (cost=0.25 rows=1) (actual time=79e-6..100e-6 rows=1 loops=205716)",
+          "            -> Covering index lookup on m using <auto_key0> (street_id=st.street_id)  (cost=48143..48354 rows=844) (actual time=913e-6..916e-6 rows=0.025 loops=205716)",
+          "                -> Materialize CTE shared_street  (cost=48143..48143 rows=291) (actual time=145..145 rows=4 loops=1)",
+          "                    -> Filter: (min(Apartment.district_id) < max(Apartment.district_id))  (cost=48114 rows=291) (actual time=6.66..145 rows=4 loops=1)",
+          "                        -> Group aggregate: max(Apartment.district_id), min(Apartment.district_id)  (cost=48114 rows=291) (actual time=6.66..145 rows=284 loops=1)",
+          "                            -> Index scan on Apartment using street_id  (cost=24157 rows=239569) (actual time=6.4..132 rows=240000 loops=1)"
+        ]
+      },
+      "C": {
+        "rows": 1505,
+        "result_sha256": "b2ac715a6b8938395c653897128f581de302003d69860cf5c725d22d235b5832",
+        "sample_rows": [
+          "11\t2\t65.00",
+          "15\t2\t65.00",
+          "16\t2\t65.00",
+          "17\t2\t65.00",
+          "18\t2\t65.00",
+          "19\t2\t65.00",
+          "20\t2\t65.00",
+          "21\t2\t65.00",
+          "22\t2\t65.00",
+          "23\t2\t65.00",
+          "24\t2\t65.00",
+          "25\t3\t65.00"
+        ],
+        "samples": [
+          {
+            "elapsed_ms": 233.5595,
+            "rows_examined": 414466
+          },
+          {
+            "elapsed_ms": 240.4005,
+            "rows_examined": 414466
+          },
+          {
+            "elapsed_ms": 236.1881,
+            "rows_examined": 414466
+          },
+          {
+            "elapsed_ms": 234.2476,
+            "rows_examined": 414466
+          },
+          {
+            "elapsed_ms": 234.2954,
+            "rows_examined": 414466
+          }
+        ],
+        "median_elapsed_ms": 234.295,
+        "median_examined": 414466,
+        "plan": [
+          "-> Sort: a.apartment_id  (actual time=301..301 rows=1505 loops=1)",
+          "    -> Stream results  (cost=38170 rows=44228) (actual time=146..301 rows=1505 loops=1)",
+          "        -> Nested loop inner join  (cost=38170 rows=44228) (actual time=146..300 rows=1505 loops=1)",
+          "            -> Nested loop inner join  (cost=29325 rows=44228) (actual time=0.815..112 rows=105721 loops=1)",
+          "                -> Covering index lookup on d using city_id (city_id=1)  (cost=1.45 rows=12) (actual time=0.0136..0.0244 rows=12 loops=1)",
+          "                -> Filter: (a.rooms in (2,3))  (cost=631 rows=3686) (actual time=0.649..8.95 rows=8810 loops=12)",
+          "                    -> Index lookup on a using district_id (district_id=d.district_id)  (cost=631 rows=18428) (actual time=0.648..8.17 rows=17143 loops=12)",
+          "            -> Filter: ((`<subquery2>`.city_id = 1) and ((5 - a.rooms) = `<subquery2>`.rooms))  (cost=0.02..0.02 rows=1) (actual time=0.00172..0.00172 rows=0.0142 loops=105721)",
+          "                -> Single-row index lookup on <subquery2> using <auto_distinct_key> (city_id=d.city_id, area=a.area, rooms=(5 - a.rooms))  (cost=51439..51439 rows=1) (actual time=0.00164..0.00164 rows=0.0142 loops=105721)",
+          "                    -> Materialize with deduplication  (cost=51439..51439 rows=221141) (actual time=145..145 rows=2102 loops=1)",
+          "                        -> Nested loop inner join  (cost=29325 rows=221141) (actual time=0.618..110 rows=205716 loops=1)",
+          "                            -> Covering index lookup on db using city_id (city_id=1)  (cost=1.45 rows=12) (actual time=0.009..0.0151 rows=12 loops=1)",
+          "                            -> Index lookup on b using district_id (district_id=db.district_id)  (cost=754 rows=18428) (actual time=0.646..8.48 rows=17143 loops=12)"
+        ]
+      },
+      "D": {
+        "rows": 1,
+        "result_sha256": "13f1a5e00907608ba93e1aa06b2018f625c6e2c65e2dc36cb43890aeaaee8dc7",
+        "sample_rows": [
+          "6160466.58"
+        ],
+        "samples": [
+          {
+            "elapsed_ms": 38.0813,
+            "rows_examined": 264469
+          },
+          {
+            "elapsed_ms": 36.372,
+            "rows_examined": 264469
+          },
+          {
+            "elapsed_ms": 35.7931,
+            "rows_examined": 264469
+          },
+          {
+            "elapsed_ms": 35.605,
+            "rows_examined": 264469
+          },
+          {
+            "elapsed_ms": 37.8455,
+            "rows_examined": 264469
+          }
+        ],
+        "median_elapsed_ms": 36.372,
+        "median_examined": 264469,
+        "plan": [
+          "-> Aggregate: avg(s.price)  (cost=33548 rows=1) (actual time=54.4..54.4 rows=1 loops=1)",
+          "    -> Nested loop inner join  (cost=33342 rows=2054) (actual time=0.512..54.2 rows=3302 loops=1)",
+          "        -> Nested loop inner join  (cost=32504 rows=2396) (actual time=0.509..51.5 rows=4490 loops=1)",
+          "            -> Filter: (s.sold_on is null)  (cost=24116 rows=23964) (actual time=0.501..35.2 rows=19979 loops=1)",
+          "                -> Table scan on s  (cost=24116 rows=239639) (actual time=0.498..28.2 rows=240000 loops=1)",
+          "            -> Filter: (a.rooms = 1)  (cost=0.25 rows=0.1) (actual time=728e-6..741e-6 rows=0.225 loops=19979)",
+          "                -> Single-row index lookup on a using PRIMARY (apartment_id=s.apartment_id)  (cost=0.25 rows=1) (actual time=598e-6..619e-6 rows=1 loops=19979)",
+          "        -> Filter: (d.city_id = 1)  (cost=0.25 rows=0.857) (actual time=460e-6..506e-6 rows=0.735 loops=4490)",
+          "            -> Single-row index lookup on d using PRIMARY (district_id=a.district_id)  (cost=0.25 rows=1) (actual time=352e-6..373e-6 rows=1 loops=4490)"
+        ]
+      },
+      "E": {
+        "rows": 1,
+        "result_sha256": "d151d3fafaf2a22c081ae982e49c2a207bf371d995cb57378e0cccd11b453862",
+        "sample_rows": [
+          "12\tАдмиралтейский\t2174"
+        ],
+        "samples": [
+          {
+            "elapsed_ms": 45.077,
+            "rows_examined": 2
+          },
+          {
+            "elapsed_ms": 50.5043,
+            "rows_examined": 2
+          },
+          {
+            "elapsed_ms": 44.8878,
+            "rows_examined": 2
+          },
+          {
+            "elapsed_ms": 44.4339,
+            "rows_examined": 2
+          },
+          {
+            "elapsed_ms": 45.4914,
+            "rows_examined": 2
+          }
+        ],
+        "median_elapsed_ms": 45.077,
+        "median_examined": 2,
+        "plan": [
+          "-> Sort: ranked.district_id  (cost=3.6..3.6 rows=0) (actual time=68.4..68.4 rows=1 loops=1)",
+          "    -> Index lookup on ranked using <auto_key0> (rnk=1)  (cost=0.35..3.5 rows=10) (actual time=68.4..68.4 rows=1 loops=1)",
+          "        -> Materialize CTE ranked  (cost=0..0 rows=0) (actual time=68.4..68.4 rows=11 loops=1)",
+          "            -> Window aggregate: dense_rank() OVER (ORDER BY district_stats.active_sales desc )   (actual time=68.3..68.4 rows=11 loops=1)",
+          "                -> Sort: district_stats.active_sales DESC  (cost=2.6..2.6 rows=0) (actual time=68.3..68.3 rows=11 loops=1)",
+          "                    -> Table scan on district_stats  (cost=2.5..2.5 rows=0) (actual time=68.3..68.3 rows=11 loops=1)",
+          "                        -> Materialize CTE district_stats  (cost=0..0 rows=0) (actual time=68.3..68.3 rows=11 loops=1)",
+          "                            -> Table scan on <temporary>  (actual time=68.3..68.3 rows=11 loops=1)",
+          "                                -> Aggregate using temporary table  (actual time=68.3..68.3 rows=11 loops=1)",
+          "                                    -> Nested loop inner join  (cost=40891 rows=20540) (actual time=0.467..62.2 rows=15222 loops=1)",
+          "                                        -> Nested loop inner join  (cost=32504 rows=23964) (actual time=0.463..49.2 rows=19979 loops=1)",
+          "                                            -> Filter: (s.sold_on is null)  (cost=24116 rows=23964) (actual time=0.454..34.4 rows=19979 loops=1)",
+          "                                                -> Table scan on s  (cost=24116 rows=239639) (actual time=0.452..27.5 rows=240000 loops=1)",
+          "                                            -> Single-row index lookup on a using PRIMARY (apartment_id=s.apartment_id)  (cost=0.25 rows=1) (actual time=603e-6..625e-6 rows=1 loops=19979)",
+          "                                        -> Filter: (d.city_id = 1)  (cost=0.25 rows=0.857) (actual time=494e-6..545e-6 rows=0.762 loops=19979)",
+          "                                            -> Single-row index lookup on d using PRIMARY (district_id=a.district_id)  (cost=0.25 rows=1) (actual time=377e-6..400e-6 rows=1 loops=19979)"
+        ]
+      },
+      "F": {
+        "rows": 1,
+        "result_sha256": "72839bae2139f8af6a422f0138f3370be3753c0d9044ba010ac30baa46ee3a92",
+        "sample_rows": [
+          "1\tМосковский\t126309.932257"
+        ],
+        "samples": [
+          {
+            "elapsed_ms": 49.9371,
+            "rows_examined": 2
+          },
+          {
+            "elapsed_ms": 49.3405,
+            "rows_examined": 2
+          },
+          {
+            "elapsed_ms": 49.616,
+            "rows_examined": 2
+          },
+          {
+            "elapsed_ms": 49.2681,
+            "rows_examined": 2
+          },
+          {
+            "elapsed_ms": 49.0279,
+            "rows_examined": 2
+          }
+        ],
+        "median_elapsed_ms": 49.34,
+        "median_examined": 2,
+        "plan": [
+          "-> Sort: ranked.district_id  (cost=3.6..3.6 rows=0) (actual time=73..73 rows=1 loops=1)",
+          "    -> Index lookup on ranked using <auto_key0> (rnk=1)  (cost=0.35..3.5 rows=10) (actual time=73..73 rows=1 loops=1)",
+          "        -> Materialize CTE ranked  (cost=0..0 rows=0) (actual time=73..73 rows=11 loops=1)",
+          "            -> Window aggregate: dense_rank() OVER (ORDER BY district_stats.price_per_m2 )   (actual time=72.9..72.9 rows=11 loops=1)",
+          "                -> Sort: district_stats.price_per_m2  (cost=2.6..2.6 rows=0) (actual time=72.9..72.9 rows=11 loops=1)",
+          "                    -> Table scan on district_stats  (cost=2.5..2.5 rows=0) (actual time=72.9..72.9 rows=11 loops=1)",
+          "                        -> Materialize CTE district_stats  (cost=0..0 rows=0) (actual time=72.9..72.9 rows=11 loops=1)",
+          "                            -> Table scan on <temporary>  (actual time=72.9..72.9 rows=11 loops=1)",
+          "                                -> Aggregate using temporary table  (actual time=72.9..72.9 rows=11 loops=1)",
+          "                                    -> Nested loop inner join  (cost=40891 rows=20540) (actual time=0.526..64.4 rows=15222 loops=1)",
+          "                                        -> Nested loop inner join  (cost=32504 rows=23964) (actual time=0.521..51.5 rows=19979 loops=1)",
+          "                                            -> Filter: (s.sold_on is null)  (cost=24116 rows=23964) (actual time=0.507..36 rows=19979 loops=1)",
+          "                                                -> Table scan on s  (cost=24116 rows=239639) (actual time=0.503..29.1 rows=240000 loops=1)",
+          "                                            -> Single-row index lookup on a using PRIMARY (apartment_id=s.apartment_id)  (cost=0.25 rows=1) (actual time=638e-6..660e-6 rows=1 loops=19979)",
+          "                                        -> Filter: (d.city_id = 1)  (cost=0.25 rows=0.857) (actual time=494e-6..544e-6 rows=0.762 loops=19979)",
+          "                                            -> Single-row index lookup on d using PRIMARY (district_id=a.district_id)  (cost=0.25 rows=1) (actual time=379e-6..401e-6 rows=1 loops=19979)"
+        ]
+      },
+      "G": {
+        "rows": 240,
+        "result_sha256": "8dcfea40c221252dfbd7ec3d4bd9f75265c5951dd4b1764fae247ab8a343ec3f",
+        "sample_rows": [
+          "101\tУлица 1-1\t1",
+          "102\tУлица 1-2\t1",
+          "103\tУлица 1-3\t1",
+          "104\tУлица 1-4\t1",
+          "105\tУлица 1-5\t1",
+          "106\tУлица 1-6\t1",
+          "107\tУлица 1-7\t1",
+          "108\tУлица 1-8\t1",
+          "109\tУлица 1-9\t1",
+          "110\tУлица 1-10\t1",
+          "111\tУлица 1-11\t1",
+          "112\tУлица 1-12\t1"
+        ],
+        "samples": [
+          {
+            "elapsed_ms": 269.4943,
+            "rows_examined": 206198
+          },
+          {
+            "elapsed_ms": 261.7172,
+            "rows_examined": 206198
+          },
+          {
+            "elapsed_ms": 276.2931,
+            "rows_examined": 206198
+          },
+          {
+            "elapsed_ms": 256.622,
+            "rows_examined": 206198
+          },
+          {
+            "elapsed_ms": 259.9571,
+            "rows_examined": 206198
+          }
+        ],
+        "median_elapsed_ms": 261.717,
+        "median_examined": 206198,
+        "plan": [
+          "-> Sort: st.street_id, st.`name`  (actual time=284..284 rows=240 loops=1)",
+          "    -> Filter: (`min(a.district_id)` = `max(a.district_id)`)  (actual time=284..284 rows=240 loops=1)",
+          "        -> Table scan on <temporary>  (actual time=284..284 rows=242 loops=1)",
+          "            -> Aggregate using temporary table  (actual time=284..284 rows=242 loops=1)",
+          "                -> Nested loop inner join  (cost=69755 rows=199229) (actual time=0.194..132 rows=205716 loops=1)",
+          "                    -> Index lookup on st using city_id (city_id=1)  (cost=25 rows=242) (actual time=0.0299..0.251 rows=242 loops=1)",
+          "                    -> Index lookup on a using street_id (street_id=st.street_id)  (cost=206 rows=823) (actual time=0.147..0.509 rows=850 loops=242)"
+        ]
+      },
+      "H": {
+        "rows": 2,
+        "result_sha256": "cc0d8f8430440926a4cfdd3712b490f782c1003c5cd5df4411b968359f292200",
+        "sample_rows": [
+          "10\tПетроградский",
+          "11\tВасилеостровский"
+        ],
+        "samples": [
+          {
+            "elapsed_ms": 28.3213,
+            "rows_examined": 39281
+          },
+          {
+            "elapsed_ms": 27.3881,
+            "rows_examined": 39281
+          },
+          {
+            "elapsed_ms": 26.2573,
+            "rows_examined": 39281
+          },
+          {
+            "elapsed_ms": 26.3371,
+            "rows_examined": 39281
+          },
+          {
+            "elapsed_ms": 27.7609,
+            "rows_examined": 39281
+          }
+        ],
+        "median_elapsed_ms": 27.388,
+        "median_examined": 39281,
+        "plan": [
+          "-> Nested loop antijoin  (cost=29325 rows=221141) (actual time=24.4..35.6 rows=2 loops=1)",
+          "    -> Filter: (d.city_id = 1)  (cost=1.65 rows=12) (actual time=0.0118..0.0178 rows=12 loops=1)",
+          "        -> Index scan on d using PRIMARY  (cost=1.65 rows=14) (actual time=0.0108..0.0151 rows=14 loops=1)",
+          "    -> Nested loop inner join  (cost=57882 rows=18428) (actual time=2.96..2.96 rows=0.833 loops=12)",
+          "        -> Filter: (a.rooms = 1)  (cost=754 rows=18428) (actual time=1.5..2.48 rows=369 loops=12)",
+          "            -> Index lookup on a using district_id (district_id=d.district_id)  (cost=754 rows=18428) (actual time=0.712..2.34 rows=2903 loops=12)",
+          "        -> Filter: (s.sold_on is null)  (cost=4607 rows=1) (actual time=0.00123..0.00123 rows=0.00226 loops=4431)",
+          "            -> Single-row index lookup on s using PRIMARY (apartment_id=a.apartment_id)  (cost=4607 rows=1) (actual time=0.00106..0.00109 rows=1 loops=4431)"
+        ]
+      },
+      "I": {
+        "rows": 10,
+        "result_sha256": "d911e63725e50a74fde5f114adaffa2ecbbdfd33c0b2cbcc26d926bdc1cbbfa2",
+        "sample_rows": [
+          "1\tМосковский",
+          "2\tКировский",
+          "3\tНевский",
+          "4\tФрунзенский",
+          "5\tВыборгский",
+          "6\tПриморский",
+          "7\tКалининский",
+          "8\tКрасногвардейский",
+          "9\tЦентральный",
+          "11\tВасилеостровский"
+        ],
+        "samples": [
+          {
+            "elapsed_ms": 47.3243,
+            "rows_examined": 295180
+          },
+          {
+            "elapsed_ms": 48.1809,
+            "rows_examined": 295180
+          },
+          {
+            "elapsed_ms": 47.7501,
+            "rows_examined": 295180
+          },
+          {
+            "elapsed_ms": 47.4628,
+            "rows_examined": 295180
+          },
+          {
+            "elapsed_ms": 47.3608,
+            "rows_examined": 295180
+          }
+        ],
+        "median_elapsed_ms": 47.463,
+        "median_examined": 295180,
+        "plan": [
+          "-> Filter: (count(distinct Apartment.series_id) = (select #2))  (actual time=74.1..76.9 rows=10 loops=1)",
+          "    -> Group aggregate: count(distinct Apartment.series_id)  (actual time=73.6..76.4 rows=11 loops=1)",
+          "        -> Sort: d.district_id, d.`name`  (actual time=73.5..74.2 rows=15222 loops=1)",
+          "            -> Stream results  (cost=40891 rows=20540) (actual time=0.428..68.1 rows=15222 loops=1)",
+          "                -> Nested loop inner join  (cost=40891 rows=20540) (actual time=0.426..65.6 rows=15222 loops=1)",
+          "                    -> Nested loop inner join  (cost=32504 rows=23964) (actual time=0.422..52.1 rows=19979 loops=1)",
+          "                        -> Filter: (s.sold_on is null)  (cost=24116 rows=23964) (actual time=0.415..36 rows=19979 loops=1)",
+          "                            -> Table scan on s  (cost=24116 rows=239639) (actual time=0.413..28.6 rows=240000 loops=1)",
+          "                        -> Single-row index lookup on a using PRIMARY (apartment_id=s.apartment_id)  (cost=0.25 rows=1) (actual time=660e-6..684e-6 rows=1 loops=19979)",
+          "                    -> Filter: (d.city_id = 1)  (cost=0.25 rows=0.857) (actual time=514e-6..567e-6 rows=0.762 loops=19979)",
+          "                        -> Single-row index lookup on d using PRIMARY (district_id=a.district_id)  (cost=0.25 rows=1) (actual time=397e-6..420e-6 rows=1 loops=19979)",
+          "    -> Select #2 (subquery in condition; run only once)",
+          "        -> Count rows in BuildingSeries  (actual time=0.528..0.528 rows=1 loops=1)"
+        ]
+      }
+    },
+    "after": {
+      "A": {
+        "rows": 171,
+        "result_sha256": "9224a7a19121640fc47dc8728360be0af37553f528afc62ae8cf18a57daaaa88",
+        "sample_rows": [
+          "1009\tУлица 1-13\t4\t1010\t43.84\t5880741.44",
+          "1289\tУлица 1-13\t5\t1290\t35.24\t4188661.64",
+          "1569\tУлица 1-13\t6\t1570\t38.64\t4736529.84",
+          "4257\tУлица 1-5\t16\t4258\t44.88\t5569293.84",
+          "4537\tУлица 1-5\t17\t4538\t36.28\t4637055.64",
+          "7505\tУлица 1-17\t27\t7506\t45.92\t6109426.40",
+          "7785\tУлица 1-17\t28\t7786\t37.32\t4394989.80",
+          "10473\tУлица 1-9\t38\t10474\t43.56\t5195706.12",
+          "10753\tУлица 1-9\t39\t10754\t34.96\t4299975.12",
+          "11033\tУлица 1-9\t40\t11034\t38.36\t4860864.12",
+          "13721\tУлица 1-1\t50\t13722\t44.60\t5719013.40",
+          "14001\tСеверная\t51\t14002\t36.00\t4750164.00"
+        ],
+        "samples": [
+          {
+            "elapsed_ms": 3.1732,
+            "rows_examined": 13043
+          },
+          {
+            "elapsed_ms": 2.9233,
+            "rows_examined": 13043
+          },
+          {
+            "elapsed_ms": 2.8101,
+            "rows_examined": 13043
+          },
+          {
+            "elapsed_ms": 3.0342,
+            "rows_examined": 13043
+          },
+          {
+            "elapsed_ms": 3.4006,
+            "rows_examined": 13043
+          }
+        ],
+        "median_elapsed_ms": 3.034,
+        "median_examined": 13043,
+        "plan": [
+          "-> Sort: a.apartment_id  (actual time=9.76..9.77 rows=171 loops=1)",
+          "    -> Stream results  (cost=4361 rows=872) (actual time=0.281..9.69 rows=171 loops=1)",
+          "        -> Nested loop inner join  (cost=4361 rows=872) (actual time=0.275..9.64 rows=171 loops=1)",
+          "            -> Nested loop inner join  (cost=2463 rows=5424) (actual time=0.147..2.04 rows=4286 loops=1)",
+          "                -> Nested loop inner join  (cost=564 rows=5424) (actual time=0.137..1.13 rows=4286 loops=1)",
+          "                    -> Filter: ((d.`name` = 'Московский') and (d.city_id = 1))  (cost=1.65 rows=1.2) (actual time=0.0609..0.0655 rows=1 loops=1)",
+          "                        -> Table scan on d  (cost=1.65 rows=14) (actual time=0.0547..0.0571 rows=14 loops=1)",
+          "                    -> Covering index lookup on a using IX_Apartment_District_Rooms (district_id=d.district_id, rooms=1)  (cost=394 rows=4520) (actual time=0.0752..0.888 rows=4286 loops=1)",
+          "                -> Single-row index lookup on st using PRIMARY (street_id=a.street_id)  (cost=0.25 rows=1) (actual time=89e-6..110e-6 rows=1 loops=4286)",
+          "            -> Filter: (s.sold_on is null)  (cost=0.25 rows=0.161) (actual time=0.0017..0.00171 rows=0.0399 loops=4286)",
+          "                -> Single-row index lookup on s using PRIMARY (apartment_id=a.apartment_id)  (cost=0.25 rows=1) (actual time=0.00158..0.0016 rows=1 loops=4286)"
+        ]
+      },
+      "B": {
+        "rows": 5148,
+        "result_sha256": "6fa5e52c47e29d1202b9bad4441d207582f136eb6faa1e1336c36634b61c6f47",
+        "sample_rows": [
+          "1\tЮжная\tМосковский\t1\t2",
+          "2\tЮжная\tКировский\t1\t3",
+          "3\tЮжная\tНевский\t1\t4",
+          "4\tЮжная\tФрунзенский\t1\t5",
+          "5\tЮжная\tВыборгский\t1\t6",
+          "6\tЮжная\tПриморский\t1\t7",
+          "7\tЮжная\tКалининский\t1\t8",
+          "8\tЮжная\tКрасногвардейский\t1\t9",
+          "9\tЮжная\tЦентральный\t1\t10",
+          "10\tЮжная\tПетроградский\t1\t11",
+          "11\tЮжная\tВасилеостровский\t1\t12",
+          "12\tЮжная\tАдмиралтейский\t1\t13"
+        ],
+        "samples": [
+          {
+            "elapsed_ms": 3.5646,
+            "rows_examined": 15452
+          },
+          {
+            "elapsed_ms": 3.4131,
+            "rows_examined": 15452
+          },
+          {
+            "elapsed_ms": 3.4855,
+            "rows_examined": 15452
+          },
+          {
+            "elapsed_ms": 3.5561,
+            "rows_examined": 15452
+          },
+          {
+            "elapsed_ms": 3.4098,
+            "rows_examined": 15452
+          }
+        ],
+        "median_elapsed_ms": 3.486,
+        "median_examined": 15452,
+        "plan": [
+          "-> Sort: a.apartment_id  (actual time=4.53..4.77 rows=5148 loops=1)",
+          "    -> Stream results  (cost=93442 rows=204869) (actual time=0.708..3.56 rows=5148 loops=1)",
+          "        -> Nested loop inner join  (cost=93442 rows=204869) (actual time=0.706..2.65 rows=5148 loops=1)",
+          "            -> Nested loop inner join  (cost=21738 rows=204869) (actual time=0.704..1.63 rows=5148 loops=1)",
+          "                -> Nested loop inner join  (cost=513 rows=239) (actual time=0.685..0.694 rows=2 loops=1)",
+          "                    -> Table scan on m  (cost=408..414 rows=281) (actual time=0.678..0.679 rows=4 loops=1)",
+          "                        -> Materialize CTE shared_street  (cost=408..408 rows=281) (actual time=0.676..0.676 rows=4 loops=1)",
+          "                            -> Filter: (min(Apartment.district_id) < max(Apartment.district_id))  (cost=380 rows=281) (actual time=0.0246..0.668 rows=4 loops=1)",
+          "                                -> Covering index skip scan for grouping on Apartment using IX_Apartment_Street_District  (cost=380 rows=281) (actual time=0.0233..0.654 rows=284 loops=1)",
+          "                    -> Filter: (st.city_id = 1)  (cost=0.25 rows=0.852) (actual time=0.00299..0.00303 rows=0.5 loops=4)",
+          "                        -> Single-row index lookup on st using PRIMARY (street_id=m.street_id)  (cost=0.25 rows=1) (actual time=0.00245..0.00247 rows=1 loops=4)",
+          "                -> Covering index lookup on a using IX_Apartment_Street_District (street_id=m.street_id)  (cost=3.44 rows=856) (actual time=0.0164..0.368 rows=2574 loops=2)",
+          "            -> Single-row index lookup on d using PRIMARY (district_id=a.district_id)  (cost=0.25 rows=1) (actual time=74e-6..94.9e-6 rows=1 loops=5148)"
+        ]
+      },
+      "C": {
+        "rows": 1505,
+        "result_sha256": "b2ac715a6b8938395c653897128f581de302003d69860cf5c725d22d235b5832",
+        "sample_rows": [
+          "11\t2\t65.00",
+          "15\t2\t65.00",
+          "16\t2\t65.00",
+          "17\t2\t65.00",
+          "18\t2\t65.00",
+          "19\t2\t65.00",
+          "20\t2\t65.00",
+          "21\t2\t65.00",
+          "22\t2\t65.00",
+          "23\t2\t65.00",
+          "24\t2\t65.00",
+          "25\t3\t65.00"
+        ],
+        "samples": [
+          {
+            "elapsed_ms": 90.8988,
+            "rows_examined": 414466
+          },
+          {
+            "elapsed_ms": 90.2474,
+            "rows_examined": 414466
+          },
+          {
+            "elapsed_ms": 89.535,
+            "rows_examined": 414466
+          },
+          {
+            "elapsed_ms": 89.7918,
+            "rows_examined": 414466
+          },
+          {
+            "elapsed_ms": 89.1744,
+            "rows_examined": 414466
+          }
+        ],
+        "median_elapsed_ms": 89.792,
+        "median_examined": 414466,
+        "plan": [
+          "-> Sort: a.apartment_id  (actual time=158..158 rows=1505 loops=1)",
+          "    -> Stream results  (cost=67137 rows=221140) (actual time=77..158 rows=1505 loops=1)",
+          "        -> Nested loop inner join  (cost=67137 rows=221140) (actual time=76.9..158 rows=1505 loops=1)",
+          "            -> Nested loop inner join  (cost=22909 rows=221140) (actual time=0.816..39.1 rows=105721 loops=1)",
+          "                -> Covering index lookup on d using city_id (city_id=1)  (cost=1.45 rows=12) (actual time=0.0156..0.0182 rows=12 loops=1)",
+          "                -> Filter: (a.rooms in (2,3))  (cost=220 rows=18428) (actual time=0.736..2.91 rows=8810 loops=12)",
+          "                    -> Covering index lookup on a using IX_Apartment_District_Rooms (district_id=d.district_id)  (cost=220 rows=18428) (actual time=0.146..2.23 rows=17143 loops=12)",
+          "            -> Filter: ((`<subquery2>`.city_id = 1) and ((5 - a.rooms) = `<subquery2>`.rooms))  (cost=0.1..0.1 rows=1) (actual time=0.00106..0.00106 rows=0.0142 loops=105721)",
+          "                -> Single-row index lookup on <subquery2> using <auto_distinct_key> (city_id=d.city_id, area=a.area, rooms=(5 - a.rooms))  (cost=45023..45023 rows=1) (actual time=980e-6..981e-6 rows=0.0142 loops=105721)",
+          "                    -> Materialize with deduplication  (cost=45023..45023 rows=221141) (actual time=76.1..76.1 rows=2102 loops=1)",
+          "                        -> Nested loop inner join  (cost=22909 rows=221141) (actual time=0.147..39.2 rows=205716 loops=1)",
+          "                            -> Covering index lookup on db using city_id (city_id=1)  (cost=1.45 rows=12) (actual time=0.00221..0.00921 rows=12 loops=1)",
+          "                            -> Covering index lookup on b using IX_Apartment_District_Rooms (district_id=db.district_id)  (cost=220 rows=18428) (actual time=0.168..2.5 rows=17143 loops=12)"
+        ]
+      },
+      "D": {
+        "rows": 1,
+        "result_sha256": "13f1a5e00907608ba93e1aa06b2018f625c6e2c65e2dc36cb43890aeaaee8dc7",
+        "sample_rows": [
+          "6160466.58"
+        ],
+        "samples": [
+          {
+            "elapsed_ms": 13.9962,
+            "rows_examined": 44448
+          },
+          {
+            "elapsed_ms": 13.5877,
+            "rows_examined": 44448
+          },
+          {
+            "elapsed_ms": 12.7123,
+            "rows_examined": 44448
+          },
+          {
+            "elapsed_ms": 12.9207,
+            "rows_examined": 44448
+          },
+          {
+            "elapsed_ms": 12.9024,
+            "rows_examined": 44448
+          }
+        ],
+        "median_elapsed_ms": 12.921,
+        "median_examined": 44448,
+        "plan": [
+          "-> Aggregate: avg(s.price)  (cost=25399 rows=1) (actual time=23.6..23.6 rows=1 loops=1)",
+          "    -> Nested loop inner join  (cost=23830 rows=15695) (actual time=0.272..23.4 rows=3302 loops=1)",
+          "        -> Nested loop inner join  (cost=17421 rows=18311) (actual time=0.259..20.4 rows=4490 loops=1)",
+          "            -> Filter: (s.sold_on is null)  (cost=3938 rows=38524) (actual time=0.247..3.71 rows=19979 loops=1)",
+          "                -> Covering index lookup on s using IX_Sale_Active (sold_on=NULL)  (cost=3938 rows=38524) (actual time=0.246..2.71 rows=19979 loops=1)",
+          "            -> Filter: (a.rooms = 1)  (cost=0.25 rows=0.475) (actual time=741e-6..756e-6 rows=0.225 loops=19979)",
+          "                -> Single-row index lookup on a using PRIMARY (apartment_id=s.apartment_id)  (cost=0.25 rows=1) (actual time=604e-6..627e-6 rows=1 loops=19979)",
+          "        -> Filter: (d.city_id = 1)  (cost=0.25 rows=0.857) (actual time=500e-6..552e-6 rows=0.735 loops=4490)",
+          "            -> Single-row index lookup on d using PRIMARY (district_id=a.district_id)  (cost=0.25 rows=1) (actual time=386e-6..412e-6 rows=1 loops=4490)"
+        ]
+      },
+      "E": {
+        "rows": 1,
+        "result_sha256": "d151d3fafaf2a22c081ae982e49c2a207bf371d995cb57378e0cccd11b453862",
+        "sample_rows": [
+          "12\tАдмиралтейский\t2174"
+        ],
+        "samples": [
+          {
+            "elapsed_ms": 25.2684,
+            "rows_examined": 2
+          },
+          {
+            "elapsed_ms": 22.6815,
+            "rows_examined": 2
+          },
+          {
+            "elapsed_ms": 22.1691,
+            "rows_examined": 2
+          },
+          {
+            "elapsed_ms": 21.6441,
+            "rows_examined": 2
+          },
+          {
+            "elapsed_ms": 22.0067,
+            "rows_examined": 2
+          }
+        ],
+        "median_elapsed_ms": 22.169,
+        "median_examined": 2,
+        "plan": [
+          "-> Sort: ranked.district_id  (cost=3.6..3.6 rows=0) (actual time=34.4..34.4 rows=1 loops=1)",
+          "    -> Index lookup on ranked using <auto_key0> (rnk=1)  (cost=0.35..3.5 rows=10) (actual time=34.4..34.4 rows=1 loops=1)",
+          "        -> Materialize CTE ranked  (cost=0..0 rows=0) (actual time=34.4..34.4 rows=11 loops=1)",
+          "            -> Window aggregate: dense_rank() OVER (ORDER BY district_stats.active_sales desc )   (actual time=34.4..34.4 rows=11 loops=1)",
+          "                -> Sort: district_stats.active_sales DESC  (cost=2.6..2.6 rows=0) (actual time=34.4..34.4 rows=11 loops=1)",
+          "                    -> Table scan on district_stats  (cost=2.5..2.5 rows=0) (actual time=34.4..34.4 rows=11 loops=1)",
+          "                        -> Materialize CTE district_stats  (cost=0..0 rows=0) (actual time=34.4..34.4 rows=11 loops=1)",
+          "                            -> Table scan on <temporary>  (actual time=34.4..34.4 rows=11 loops=1)",
+          "                                -> Aggregate using temporary table  (actual time=34.3..34.3 rows=11 loops=1)",
+          "                                    -> Nested loop inner join  (cost=30905 rows=33021) (actual time=0.271..28.7 rows=15222 loops=1)",
+          "                                        -> Nested loop inner join  (cost=17421 rows=38524) (actual time=0.267..16.7 rows=19979 loops=1)",
+          "                                            -> Filter: (s.sold_on is null)  (cost=3938 rows=38524) (actual time=0.258..3.27 rows=19979 loops=1)",
+          "                                                -> Covering index lookup on s using IX_Sale_Active (sold_on=NULL)  (cost=3938 rows=38524) (actual time=0.258..2.43 rows=19979 loops=1)",
+          "                                            -> Single-row index lookup on a using PRIMARY (apartment_id=s.apartment_id)  (cost=0.25 rows=1) (actual time=547e-6..567e-6 rows=1 loops=19979)",
+          "                                        -> Filter: (d.city_id = 1)  (cost=0.25 rows=0.857) (actual time=457e-6..502e-6 rows=0.762 loops=19979)",
+          "                                            -> Single-row index lookup on d using PRIMARY (district_id=a.district_id)  (cost=0.25 rows=1) (actual time=350e-6..371e-6 rows=1 loops=19979)"
+        ]
+      },
+      "F": {
+        "rows": 1,
+        "result_sha256": "72839bae2139f8af6a422f0138f3370be3753c0d9044ba010ac30baa46ee3a92",
+        "sample_rows": [
+          "1\tМосковский\t126309.932257"
+        ],
+        "samples": [
+          {
+            "elapsed_ms": 28.7294,
+            "rows_examined": 2
+          },
+          {
+            "elapsed_ms": 26.3166,
+            "rows_examined": 2
+          },
+          {
+            "elapsed_ms": 26.5721,
+            "rows_examined": 2
+          },
+          {
+            "elapsed_ms": 26.1889,
+            "rows_examined": 2
+          },
+          {
+            "elapsed_ms": 25.9105,
+            "rows_examined": 2
+          }
+        ],
+        "median_elapsed_ms": 26.317,
+        "median_examined": 2,
+        "plan": [
+          "-> Sort: ranked.district_id  (cost=3.6..3.6 rows=0) (actual time=40.6..40.6 rows=1 loops=1)",
+          "    -> Index lookup on ranked using <auto_key0> (rnk=1)  (cost=0.35..3.5 rows=10) (actual time=40.5..40.5 rows=1 loops=1)",
+          "        -> Materialize CTE ranked  (cost=0..0 rows=0) (actual time=40.5..40.5 rows=11 loops=1)",
+          "            -> Window aggregate: dense_rank() OVER (ORDER BY district_stats.price_per_m2 )   (actual time=40.5..40.5 rows=11 loops=1)",
+          "                -> Sort: district_stats.price_per_m2  (cost=2.6..2.6 rows=0) (actual time=40.5..40.5 rows=11 loops=1)",
+          "                    -> Table scan on district_stats  (cost=2.5..2.5 rows=0) (actual time=40.5..40.5 rows=11 loops=1)",
+          "                        -> Materialize CTE district_stats  (cost=0..0 rows=0) (actual time=40.5..40.5 rows=11 loops=1)",
+          "                            -> Table scan on <temporary>  (actual time=40.5..40.5 rows=11 loops=1)",
+          "                                -> Aggregate using temporary table  (actual time=40.5..40.5 rows=11 loops=1)",
+          "                                    -> Nested loop inner join  (cost=30905 rows=33021) (actual time=0.255..32 rows=15222 loops=1)",
+          "                                        -> Nested loop inner join  (cost=17421 rows=38524) (actual time=0.251..19 rows=19979 loops=1)",
+          "                                            -> Filter: (s.sold_on is null)  (cost=3938 rows=38524) (actual time=0.245..3.62 rows=19979 loops=1)",
+          "                                                -> Covering index lookup on s using IX_Sale_Active (sold_on=NULL)  (cost=3938 rows=38524) (actual time=0.244..2.71 rows=19979 loops=1)",
+          "                                            -> Single-row index lookup on a using PRIMARY (apartment_id=s.apartment_id)  (cost=0.25 rows=1) (actual time=637e-6..659e-6 rows=1 loops=19979)",
+          "                                        -> Filter: (d.city_id = 1)  (cost=0.25 rows=0.857) (actual time=494e-6..543e-6 rows=0.762 loops=19979)",
+          "                                            -> Single-row index lookup on d using PRIMARY (district_id=a.district_id)  (cost=0.25 rows=1) (actual time=381e-6..403e-6 rows=1 loops=19979)"
+        ]
+      },
+      "G": {
+        "rows": 240,
+        "result_sha256": "8dcfea40c221252dfbd7ec3d4bd9f75265c5951dd4b1764fae247ab8a343ec3f",
+        "sample_rows": [
+          "101\tУлица 1-1\t1",
+          "102\tУлица 1-2\t1",
+          "103\tУлица 1-3\t1",
+          "104\tУлица 1-4\t1",
+          "105\tУлица 1-5\t1",
+          "106\tУлица 1-6\t1",
+          "107\tУлица 1-7\t1",
+          "108\tУлица 1-8\t1",
+          "109\tУлица 1-9\t1",
+          "110\tУлица 1-10\t1",
+          "111\tУлица 1-11\t1",
+          "112\tУлица 1-12\t1"
+        ],
+        "samples": [
+          {
+            "elapsed_ms": 165.304,
+            "rows_examined": 206198
+          },
+          {
+            "elapsed_ms": 166.306,
+            "rows_examined": 206198
+          },
+          {
+            "elapsed_ms": 179.7859,
+            "rows_examined": 206198
+          },
+          {
+            "elapsed_ms": 165.0445,
+            "rows_examined": 206198
+          },
+          {
+            "elapsed_ms": 163.3494,
+            "rows_examined": 206198
+          }
+        ],
+        "median_elapsed_ms": 165.304,
+        "median_examined": 206198,
+        "plan": [
+          "-> Sort: st.street_id, st.`name`  (actual time=189..189 rows=240 loops=1)",
+          "    -> Filter: (`min(a.district_id)` = `max(a.district_id)`)  (actual time=189..189 rows=240 loops=1)",
+          "        -> Table scan on <temporary>  (actual time=189..189 rows=242 loops=1)",
+          "            -> Aggregate using temporary table  (actual time=189..189 rows=242 loops=1)",
+          "                -> Nested loop inner join  (cost=21477 rows=207056) (actual time=0.0779..35.1 rows=205716 loops=1)",
+          "                    -> Index lookup on st using city_id (city_id=1)  (cost=25 rows=242) (actual time=0.0485..0.194 rows=242 loops=1)",
+          "                    -> Covering index lookup on a using IX_Apartment_Street_District (street_id=st.street_id)  (cost=3.44 rows=856) (actual time=0.0237..0.107 rows=850 loops=242)"
+        ]
+      },
+      "H": {
+        "rows": 2,
+        "result_sha256": "cc0d8f8430440926a4cfdd3712b490f782c1003c5cd5df4411b968359f292200",
+        "sample_rows": [
+          "10\tПетроградский",
+          "11\tВасилеостровский"
+        ],
+        "samples": [
+          {
+            "elapsed_ms": 12.4981,
+            "rows_examined": 39982
+          },
+          {
+            "elapsed_ms": 13.4107,
+            "rows_examined": 39982
+          },
+          {
+            "elapsed_ms": 14.1966,
+            "rows_examined": 39982
+          },
+          {
+            "elapsed_ms": 12.6482,
+            "rows_examined": 39982
+          },
+          {
+            "elapsed_ms": 12.0117,
+            "rows_examined": 39982
+          }
+        ],
+        "median_elapsed_ms": 12.648,
+        "median_examined": 39982,
+        "plan": [
+          "-> Nested loop antijoin  (cost=46232 rows=462288) (actual time=18.9..18.9 rows=2 loops=1)",
+          "    -> Filter: (d.city_id = 1)  (cost=1.65 rows=12) (actual time=0.0503..0.0789 rows=12 loops=1)",
+          "        -> Index scan on d using PRIMARY  (cost=1.65 rows=14) (actual time=0.0297..0.0567 rows=14 loops=1)",
+          "    -> Single-row index lookup on <subquery2> using <auto_distinct_key> (district_id=d.district_id)  (cost=21274..21274 rows=1) (actual time=1.57..1.57 rows=0.833 loops=12)",
+          "        -> Materialize with deduplication  (cost=21274..21274 rows=38524) (actual time=18.8..18.8 rows=12 loops=1)",
+          "            -> Filter: (a.district_id is not null)  (cost=17421 rows=38524) (actual time=0.209..18.3 rows=4490 loops=1)",
+          "                -> Nested loop inner join  (cost=17421 rows=38524) (actual time=0.209..18.1 rows=4490 loops=1)",
+          "                    -> Filter: (s.sold_on is null)  (cost=3938 rows=38524) (actual time=0.2..3.1 rows=19979 loops=1)",
+          "                        -> Covering index lookup on s using IX_Sale_Active (sold_on=NULL)  (cost=3938 rows=38524) (actual time=0.199..2.24 rows=19979 loops=1)",
+          "                    -> Filter: (a.rooms = 1)  (cost=0.25 rows=1) (actual time=665e-6..678e-6 rows=0.225 loops=19979)",
+          "                        -> Single-row index lookup on a using PRIMARY (apartment_id=s.apartment_id)  (cost=0.25 rows=1) (actual time=539e-6..560e-6 rows=1 loops=19979)"
+        ]
+      },
+      "I": {
+        "rows": 10,
+        "result_sha256": "d911e63725e50a74fde5f114adaffa2ecbbdfd33c0b2cbcc26d926bdc1cbbfa2",
+        "sample_rows": [
+          "1\tМосковский",
+          "2\tКировский",
+          "3\tНевский",
+          "4\tФрунзенский",
+          "5\tВыборгский",
+          "6\tПриморский",
+          "7\tКалининский",
+          "8\tКрасногвардейский",
+          "9\tЦентральный",
+          "11\tВасилеостровский"
+        ],
+        "samples": [
+          {
+            "elapsed_ms": 28.5427,
+            "rows_examined": 75159
+          },
+          {
+            "elapsed_ms": 26.2478,
+            "rows_examined": 75159
+          },
+          {
+            "elapsed_ms": 25.7032,
+            "rows_examined": 75159
+          },
+          {
+            "elapsed_ms": 25.7604,
+            "rows_examined": 75159
+          },
+          {
+            "elapsed_ms": 25.3757,
+            "rows_examined": 75159
+          }
+        ],
+        "median_elapsed_ms": 25.76,
+        "median_examined": 75159,
+        "plan": [
+          "-> Filter: (count(distinct Apartment.series_id) = (select #2))  (actual time=39..41.9 rows=10 loops=1)",
+          "    -> Group aggregate: count(distinct Apartment.series_id)  (actual time=38.4..41.2 rows=11 loops=1)",
+          "        -> Sort: d.district_id, d.`name`  (actual time=38.3..39 rows=15222 loops=1)",
+          "            -> Stream results  (cost=30905 rows=33021) (actual time=0.216..33.3 rows=15222 loops=1)",
+          "                -> Nested loop inner join  (cost=30905 rows=33021) (actual time=0.214..30.8 rows=15222 loops=1)",
+          "                    -> Nested loop inner join  (cost=17421 rows=38524) (actual time=0.21..17.7 rows=19979 loops=1)",
+          "                        -> Filter: (s.sold_on is null)  (cost=3938 rows=38524) (actual time=0.205..3.35 rows=19979 loops=1)",
+          "                            -> Covering index lookup on s using IX_Sale_Active (sold_on=NULL)  (cost=3938 rows=38524) (actual time=0.204..2.39 rows=19979 loops=1)",
+          "                        -> Single-row index lookup on a using PRIMARY (apartment_id=s.apartment_id)  (cost=0.25 rows=1) (actual time=576e-6..599e-6 rows=1 loops=19979)",
+          "                    -> Filter: (d.city_id = 1)  (cost=0.25 rows=0.857) (actual time=498e-6..550e-6 rows=0.762 loops=19979)",
+          "                        -> Single-row index lookup on d using PRIMARY (district_id=a.district_id)  (cost=0.25 rows=1) (actual time=385e-6..408e-6 rows=1 loops=19979)",
+          "    -> Select #2 (subquery in condition; run only once)",
+          "        -> Count rows in BuildingSeries  (actual time=0.608..0.608 rows=1 loops=1)"
+        ]
+      }
+    },
+    "hints": {
+      "A": {
+        "rows": 171,
+        "result_sha256": "9224a7a19121640fc47dc8728360be0af37553f528afc62ae8cf18a57daaaa88",
+        "sample_rows": [
+          "1009\tУлица 1-13\t4\t1010\t43.84\t5880741.44",
+          "1289\tУлица 1-13\t5\t1290\t35.24\t4188661.64",
+          "1569\tУлица 1-13\t6\t1570\t38.64\t4736529.84",
+          "4257\tУлица 1-5\t16\t4258\t44.88\t5569293.84",
+          "4537\tУлица 1-5\t17\t4538\t36.28\t4637055.64",
+          "7505\tУлица 1-17\t27\t7506\t45.92\t6109426.40",
+          "7785\tУлица 1-17\t28\t7786\t37.32\t4394989.80",
+          "10473\tУлица 1-9\t38\t10474\t43.56\t5195706.12",
+          "10753\tУлица 1-9\t39\t10754\t34.96\t4299975.12",
+          "11033\tУлица 1-9\t40\t11034\t38.36\t4860864.12",
+          "13721\tУлица 1-1\t50\t13722\t44.60\t5719013.40",
+          "14001\tСеверная\t51\t14002\t36.00\t4750164.00"
+        ],
+        "samples": [
+          {
+            "elapsed_ms": 4.1126,
+            "rows_examined": 8928
+          },
+          {
+            "elapsed_ms": 4.1042,
+            "rows_examined": 8928
+          },
+          {
+            "elapsed_ms": 4.1177,
+            "rows_examined": 8928
+          },
+          {
+            "elapsed_ms": 3.9695,
+            "rows_examined": 8928
+          },
+          {
+            "elapsed_ms": 4.168,
+            "rows_examined": 8928
+          }
+        ],
+        "median_elapsed_ms": 4.113,
+        "median_examined": 8928,
+        "plan": [
+          "-> Sort: a.apartment_id  (actual time=6.72..6.73 rows=171 loops=1)",
+          "    -> Stream results  (cost=8430 rows=5433) (actual time=0.102..6.67 rows=171 loops=1)",
+          "        -> Nested loop inner join  (cost=8430 rows=5433) (actual time=0.0998..6.62 rows=171 loops=1)",
+          "            -> Nested loop inner join  (cost=2463 rows=5424) (actual time=0.0774..2.08 rows=4286 loops=1)",
+          "                -> Nested loop inner join  (cost=564 rows=5424) (actual time=0.0728..1.1 rows=4286 loops=1)",
+          "                    -> Filter: ((d.`name` = 'Московский') and (d.city_id = 1))  (cost=1.65 rows=1.2) (actual time=0.0138..0.0221 rows=1 loops=1)",
+          "                        -> Table scan on d  (cost=1.65 rows=14) (actual time=0.0114..0.0147 rows=14 loops=1)",
+          "                    -> Covering index lookup on a using IX_Apartment_District_Rooms (district_id=d.district_id, rooms=1)  (cost=394 rows=4520) (actual time=0.058..0.902 rows=4286 loops=1)",
+          "                -> Single-row index lookup on st using PRIMARY (street_id=a.street_id)  (cost=0.25 rows=1) (actual time=91.3e-6..118e-6 rows=1 loops=4286)",
+          "            -> Filter: (s.sold_on is null)  (cost=1 rows=1) (actual time=956e-6..976e-6 rows=0.0399 loops=4286)",
+          "                -> Covering index lookup on s using IX_Sale_Active (sold_on=NULL, apartment_id=a.apartment_id)  (cost=1 rows=1) (actual time=875e-6..885e-6 rows=0.0399 loops=4286)"
+        ]
+      },
+      "D": {
+        "rows": 1,
+        "result_sha256": "13f1a5e00907608ba93e1aa06b2018f625c6e2c65e2dc36cb43890aeaaee8dc7",
+        "sample_rows": [
+          "6160466.58"
+        ],
+        "samples": [
+          {
+            "elapsed_ms": 27.741,
+            "rows_examined": 94304
+          },
+          {
+            "elapsed_ms": 27.841,
+            "rows_examined": 94304
+          },
+          {
+            "elapsed_ms": 27.5185,
+            "rows_examined": 94304
+          },
+          {
+            "elapsed_ms": 27.9955,
+            "rows_examined": 94304
+          },
+          {
+            "elapsed_ms": 26.9803,
+            "rows_examined": 94304
+          }
+        ],
+        "median_elapsed_ms": 27.741,
+        "median_examined": 94304,
+        "plan": [
+          "-> Aggregate: avg(s.price)  (cost=25486 rows=1) (actual time=46.4..46.4 rows=1 loops=1)",
+          "    -> Nested loop inner join  (cost=24614 rows=8720) (actual time=0.078..46.2 rows=3302 loops=1)",
+          "        -> Nested loop inner join  (cost=5629 rows=54242) (actual time=0.0531..8.91 rows=47146 loops=1)",
+          "            -> Covering index lookup on d using city_id (city_id=1)  (cost=1.45 rows=12) (actual time=0.0109..0.0144 rows=12 loops=1)",
+          "            -> Covering index lookup on a using IX_Apartment_District_Rooms (district_id=d.district_id, rooms=1)  (cost=54.6 rows=4520) (actual time=0.038..0.577 rows=3929 loops=12)",
+          "        -> Filter: (s.sold_on is null)  (cost=0.25 rows=0.161) (actual time=717e-6..721e-6 rows=0.07 loops=47146)",
+          "            -> Single-row index lookup on s using PRIMARY (apartment_id=a.apartment_id)  (cost=0.25 rows=1) (actual time=586e-6..608e-6 rows=1 loops=47146)"
+        ]
+      },
+      "H": {
+        "rows": 2,
+        "result_sha256": "cc0d8f8430440926a4cfdd3712b490f782c1003c5cd5df4411b968359f292200",
+        "sample_rows": [
+          "10\tПетроградский",
+          "11\tВасилеостровский"
+        ],
+        "samples": [
+          {
+            "elapsed_ms": 3.5024,
+            "rows_examined": 8752
+          },
+          {
+            "elapsed_ms": 2.9288,
+            "rows_examined": 8752
+          },
+          {
+            "elapsed_ms": 2.7682,
+            "rows_examined": 8752
+          },
+          {
+            "elapsed_ms": 2.8029,
+            "rows_examined": 8752
+          },
+          {
+            "elapsed_ms": 2.7721,
+            "rows_examined": 8752
+          }
+        ],
+        "median_elapsed_ms": 2.803,
+        "median_examined": 8752,
+        "plan": [
+          "-> Nested loop antijoin  (cost=5629 rows=54242) (actual time=5.62..5.69 rows=2 loops=1)",
+          "    -> Filter: (d.city_id = 1)  (cost=1.65 rows=12) (actual time=0.0113..0.0165 rows=12 loops=1)",
+          "        -> Index scan on d using PRIMARY  (cost=1.65 rows=14) (actual time=0.0103..0.0134 rows=14 loops=1)",
+          "    -> Nested loop inner join  (cost=14067 rows=4520) (actual time=0.473..0.473 rows=0.833 loops=12)",
+          "        -> Covering index lookup on a using IX_Apartment_District_Rooms (district_id=d.district_id, rooms=1)  (cost=54.6 rows=4520) (actual time=0.0463..0.0955 rows=364 loops=12)",
+          "        -> Filter: (s.sold_on is null)  (cost=1130 rows=1) (actual time=972e-6..972e-6 rows=0.00229 loops=4369)",
+          "            -> Single-row index lookup on s using PRIMARY (apartment_id=a.apartment_id)  (cost=1130 rows=1) (actual time=849e-6..869e-6 rows=1 loops=4369)"
+        ]
+      },
+      "G": {
+        "rows": 240,
+        "result_sha256": "8dcfea40c221252dfbd7ec3d4bd9f75265c5951dd4b1764fae247ab8a343ec3f",
+        "sample_rows": [
+          "101\tУлица 1-1\t1",
+          "102\tУлица 1-2\t1",
+          "103\tУлица 1-3\t1",
+          "104\tУлица 1-4\t1",
+          "105\tУлица 1-5\t1",
+          "106\tУлица 1-6\t1",
+          "107\tУлица 1-7\t1",
+          "108\tУлица 1-8\t1",
+          "109\tУлица 1-9\t1",
+          "110\tУлица 1-10\t1",
+          "111\tУлица 1-11\t1",
+          "112\tУлица 1-12\t1"
+        ],
+        "samples": [
+          {
+            "elapsed_ms": 115.9,
+            "rows_examined": 240482
+          },
+          {
+            "elapsed_ms": 114.8224,
+            "rows_examined": 240482
+          },
+          {
+            "elapsed_ms": 115.942,
+            "rows_examined": 240482
+          },
+          {
+            "elapsed_ms": 112.5219,
+            "rows_examined": 240482
+          },
+          {
+            "elapsed_ms": 105.0047,
+            "rows_examined": 240482
+          }
+        ],
+        "median_elapsed_ms": 114.822,
+        "median_examined": 240482,
+        "plan": [
+          "-> Sort: st.street_id, st.`name`  (actual time=128..128 rows=240 loops=1)",
+          "    -> Filter: (`min(a.district_id)` = `max(a.district_id)`)  (actual time=128..128 rows=240 loops=1)",
+          "        -> Table scan on <temporary>  (actual time=128..128 rows=242 loops=1)",
+          "            -> Aggregate using temporary table  (actual time=128..128 rows=242 loops=1)",
+          "                -> Inner hash join (a.street_id = st.street_id)  (cost=5.8e+6 rows=207056) (actual time=0.908..56.1 rows=205716 loops=1)",
+          "                    -> Table scan on a  (cost=1.43 rows=239569) (actual time=0.704..30.8 rows=240000 loops=1)",
+          "                    -> Hash",
+          "                        -> Index lookup on st using city_id (city_id=1)  (cost=25 rows=242) (actual time=0.0277..0.168 rows=242 loops=1)"
+        ]
+      }
+    }
+  }
+}
