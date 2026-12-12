@@ -75,3 +75,30 @@ npm run db:check
 
 The migration creates User, Quest and FavoriteQuest. Run `npm run db:status`
 to check migration history and `npm run db:studio` to inspect data locally.
+
+## Gallery API and browser tests
+
+| Request | Success response | Errors |
+| --- | --- | --- |
+| GET /api/quests | 200 `{ quests: QuestDTO[] }` | 500 |
+| GET /api/auth/me | 200 `{ user: UserDTO \| null }` | 500 |
+| POST /api/auth/register | 201 `{ user: UserDTO }` | 400, 409, 500 |
+| POST /api/auth/login | 200 `{ user: UserDTO }` | 400, 401, 500 |
+| POST /api/auth/logout | 200 `{ ok: true }` | |
+| POST /api/favorites/:slug | 201 `{ favorite: true }` | 401, 404, 500 |
+| DELETE /api/favorites/:slug | 200 `{ deleted: number }` | 401, 404, 500 |
+
+`UserDTO` contains id, name and email. `QuestDTO` contains the ID, slug,
+gallery fields, numeric coordinates and the current user's `isFavorite`.
+
+With the migrated and seeded local database running:
+
+```sh
+npx playwright install chromium
+npm run test:unit
+npm run build
+npm run test:e2e
+```
+
+The unit tests run without PostgreSQL. Playwright starts the production build
+on port 3107 and deletes its uniquely named test account after the scenario.
