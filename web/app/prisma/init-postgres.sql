@@ -8,3 +8,6 @@ CREATE ROLE questcity_app
 CREATE DATABASE questcity
   WITH OWNER = questcity_app
        ENCODING = 'UTF8';
+
+-- Изолированная база для проверки истории миграций Prisma Migrate.
+CREATE DATABASE questcity_shadow WITH OWNER = questcity_app ENCODING = 'UTF8';

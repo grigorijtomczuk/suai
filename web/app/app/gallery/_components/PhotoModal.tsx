@@ -3,22 +3,30 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Quest } from "@/app/data/quests";
-import { useDemoAuth } from "@/app/providers/DemoAuthProvider";
+import { useAuth } from "@/app/providers/AuthProvider";
 import Modal from "@/app/ui/Modal";
 import styles from "./PhotoModal.module.css";
 
 export default function PhotoModal({
 	quest,
 	favorite,
+	pending,
+	loadingFailed,
+	error,
+	onRetry,
 	onToggle,
 	onClose,
 }: {
 	quest: Quest;
 	favorite: boolean;
+	pending: boolean;
+	loadingFailed: boolean;
+	error: string;
+	onRetry: () => void;
 	onToggle: () => void;
 	onClose: () => void;
 }) {
-	const { user } = useDemoAuth();
+	const { user, loading } = useAuth();
 	return (
 		<Modal titleId="quest-photo-title" className={styles.dialog} onClose={onClose}>
 			<div className={styles.panel}>
@@ -42,9 +50,9 @@ export default function PhotoModal({
 					<Link className="secondary-link" href={`/quests/${quest.id}`}>
 						О квесте
 					</Link>
-					{user ? (
-						<button type="button" className="primary-button" onClick={onToggle}>
-							{favorite ? "Убрать из избранного" : "В избранное"}
+					{loading ? <span role="status">Загружаем профиль…</span> : user ? (
+						<button type="button" className="primary-button" onClick={loadingFailed ? onRetry : onToggle} disabled={pending}>
+							{pending ? "Загрузка…" : loadingFailed ? "Повторить загрузку" : favorite ? "Убрать из избранного" : "В избранное"}
 						</button>
 					) : (
 						<Link className="primary-link" href="/auth/login">
@@ -52,11 +60,13 @@ export default function PhotoModal({
 						</Link>
 					)}
 				</div>
-				{user && (
+				{user && favorite && (
 					<p className={styles.note} role="status">
-						{favorite && "Квест в избранном. "}Избранное сбросится после обновления страницы.
+						Квест в избранном.
 					</p>
 				)}
+				{user && loadingFailed && <p className="form-error" role="alert">Не удалось загрузить избранное.</p>}
+				{user && error && <p className="form-error" role="alert">{error}</p>}
 			</div>
 		</Modal>
 	);

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Manrope, Unbounded } from "next/font/google";
 
-import DemoAuthProvider from "@/app/providers/DemoAuthProvider";
+import AuthProvider from "@/app/providers/AuthProvider";
 import BurgerMenu from "@/app/ui/BurgerMenu/BurgerMenu";
 
 import "./globals.css";
@@ -38,11 +38,11 @@ export default function RootLayout({
       className={`${display.variable} ${body.variable}`}
     >
       <body>
-        {/* Провайдер сохраняется при переходах и передаёт одно состояние всем страницам. */}
-        <DemoAuthProvider>
+        {/* Провайдер синхронизирует интерфейс с серверной cookie-сессией. */}
+        <AuthProvider>
           <BurgerMenu />
           {children}
-        </DemoAuthProvider>
+        </AuthProvider>
       </body>
     </html>
   );

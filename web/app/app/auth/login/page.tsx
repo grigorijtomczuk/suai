@@ -4,17 +4,19 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type SubmitEvent } from "react";
 
-import { useDemoAuth } from "@/app/providers/DemoAuthProvider";
+import { useAuth } from "@/app/providers/AuthProvider";
 
 export default function LoginPage() {
 	const router = useRouter();
-	const { login } = useDemoAuth();
+	const { login } = useAuth();
 	const [email, setEmail] = useState("");
 	const [password, setPassword] = useState("");
 	const [error, setError] = useState("");
+	const [pending, setPending] = useState(false);
 
-	function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+	async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
 		event.preventDefault();
+		if (pending) return;
 
 		const emailField = event.currentTarget.querySelector<HTMLInputElement>("#login-email");
 		if (!email.trim() || emailField?.validity.typeMismatch) {
@@ -28,19 +30,21 @@ export default function LoginPage() {
 		}
 
 		setError("");
-		login(email);
-		router.push("/cabinet");
+		setPending(true);
+		try {
+			await login(email, password);
+			router.push("/cabinet");
+		} catch (error) {
+			setError(error instanceof Error ? error.message : "Не удалось войти. Попробуйте ещё раз.");
+		} finally {
+			setPending(false);
+		}
 	}
 
 	return (
 		<main className="auth-page">
 			<section className="auth-panel">
 				<h1>Вход в QuestCity</h1>
-
-				<p className="beta-note">
-					<strong>Демо-режим.</strong> Используйте тестовые данные. После обновления страницы нужно
-					войти заново.
-				</p>
 
 				<form className="auth-form" onSubmit={handleSubmit} noValidate>
 					<div className="form-field">
@@ -73,8 +77,8 @@ export default function LoginPage() {
 							{error}
 						</p>
 					)}
-					<button className="primary-button" type="submit">
-						Войти
+					<button className="primary-button" type="submit" disabled={pending}>
+						{pending ? "Входим…" : "Войти"}
 					</button>
 				</form>
 

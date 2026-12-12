@@ -35,25 +35,43 @@ The easiest way to deploy your Next.js app is to use the [Vercel Platform](https
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
 
-## Local PostgreSQL for Lab 5
+## Local PostgreSQL and authentication
 
 Copy `.env.example` to `.env`. Replace the administrator and application
 password placeholders with two different local passwords. Use the same
 application password in `DATABASE_URL`, percent-encoding it there if needed.
 Set `NEXT_PUBLIC_YANDEX_MAPS_API_KEY` in the same `.env` to enable the map.
+Set `SHADOW_DATABASE_URL` to the separate `questcity_shadow` database, generate
+a random 32-byte `AUTH_SECRET`, and choose a local `SEED_EMAIL` and
+`SEED_PASSWORD`. Never commit the actual credentials.
 
-From this directory, run:
+Start PostgreSQL from this directory:
 
 ```sh
 docker compose up -d --wait
-npm ci
-npm run prisma:validate
-npm run prisma:generate
-npm run db:check
 ```
 
 Compose binds PostgreSQL to `127.0.0.1:5432` and initializes the
 `questcity` database with the non-administrative owner `questcity_app`.
 Initialization runs only on a fresh Docker data volume. For an existing
 volume, changing the local variables alone does not change PostgreSQL passwords.
-Lab 5 tests the connection and generates the client without creating tables.
+On a Lab 5 volume without the shadow database, create it once as the local
+administrator (without granting CREATEDB to the application role):
+
+```sh
+docker compose exec postgres psql -U postgres -d postgres -c 'CREATE DATABASE questcity_shadow OWNER questcity_app'
+```
+
+Then prepare the application:
+
+```sh
+npm ci
+npm run prisma:validate
+npm run db:migrate
+npm run prisma:generate
+npm run db:seed
+npm run db:check
+```
+
+The migration creates User, Quest and FavoriteQuest. Run `npm run db:status`
+to check migration history and `npm run db:studio` to inspect data locally.

@@ -3,11 +3,50 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
+  provider          = "postgresql"
+  url               = env("DATABASE_URL")
+  shadowDatabaseUrl = env("SHADOW_DATABASE_URL")
 }
 
-// Used only to verify client generation. Lab 5 creates no physical tables.
-model SetupCheck {
-  id Int @id
+// Зарегистрированные пользователи и их избранные квесты.
+model User {
+  id           String          @id @default(uuid()) @db.Uuid
+  name         String          @db.VarChar(80)
+  email        String          @unique @db.VarChar(254)
+  passwordHash String          @db.VarChar(255)
+  createdAt    DateTime        @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime        @updatedAt @db.Timestamptz(3)
+  favorites    FavoriteQuest[]
+}
+
+// Каталог сохраняет существующие адреса маршрутов через уникальный slug.
+model Quest {
+  id         String          @id @default(uuid()) @db.Uuid
+  slug       String          @unique @db.VarChar(120)
+  title      String          @db.VarChar(160)
+  summary    String          @db.Text
+  genre      String          @db.VarChar(80)
+  difficulty String          @db.VarChar(40)
+  duration   Int
+  teamSize   String          @db.VarChar(40)
+  address    String          @db.VarChar(255)
+  image      String          @db.VarChar(255)
+  imageAlt   String          @db.VarChar(255)
+  latitude   Decimal         @db.Decimal(9, 6)
+  longitude  Decimal         @db.Decimal(9, 6)
+  createdAt  DateTime        @default(now()) @db.Timestamptz(3)
+  updatedAt  DateTime        @updatedAt @db.Timestamptz(3)
+  favorites  FavoriteQuest[]
+}
+
+// Составной ключ исключает повторное добавление одного квеста.
+model FavoriteQuest {
+  userId    String   @db.Uuid
+  questId   String   @db.Uuid
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  quest     Quest    @relation(fields: [questId], references: [id], onDelete: Cascade)
+
+  @@id([userId, questId])
+  @@index([questId])
 }

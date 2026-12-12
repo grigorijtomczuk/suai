@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { useDemoAuth } from "@/app/providers/DemoAuthProvider";
+import { useAuth } from "@/app/providers/AuthProvider";
 import Modal from "@/app/ui/Modal";
 import styles from "./styles.module.css";
 
@@ -19,8 +19,23 @@ export default function BurgerMenu() {
   const pathname = usePathname();
   const [openedOn, setOpenedOn] = useState<string | null>(null);
   const open = openedOn === pathname;
-  const { user, logout } = useDemoAuth();
+  const { user, logout, loading } = useAuth();
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState("");
   const close = () => setOpenedOn(null);
+
+  async function handleLogout() {
+    setPending(true);
+    setError("");
+    try {
+      await logout();
+      close();
+    } catch {
+      setError("Не удалось выйти. Попробуйте ещё раз.");
+    } finally {
+      setPending(false);
+    }
+  }
 
   return (
     <header className="app-header">
@@ -54,16 +69,17 @@ export default function BurgerMenu() {
               ))}
             </nav>
             <div className={styles.account}>
-              {user ? (
+              {loading ? <span role="status">Загружаем профиль…</span> : user ? (
                 <>
                   <strong>{user.name}</strong>
-                  <button type="button" className="ghost-button" onClick={() => { logout(); close(); }}>Выйти</button>
+                  <button type="button" className="ghost-button" onClick={handleLogout} disabled={pending}>{pending ? "Выходим…" : "Выйти"}</button>
                 </>
               ) : (
                 <Link className="primary-link" href="/auth/login" onClick={close}
                   aria-current={pathname === "/auth/login" ? "page" : undefined}>Войти</Link>
               )}
             </div>
+            {error && <p className="form-error" role="alert">{error}</p>}
           </div>
         </Modal>
       ) : <div id="site-menu" hidden />}

@@ -1,12 +1,35 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 
-import { useDemoAuth } from "@/app/providers/DemoAuthProvider";
+import { useAuth } from "@/app/providers/AuthProvider";
 
 // Кабинет сам выбирает, что показать гостю и вошедшему пользователю.
 export default function CabinetPage() {
-  const { user, logout } = useDemoAuth();
+  const { user, logout, loading } = useAuth();
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState("");
+
+  async function handleLogout() {
+    setPending(true);
+    setError("");
+    try {
+      await logout();
+    } catch {
+      setError("Не удалось выйти. Попробуйте ещё раз.");
+    } finally {
+      setPending(false);
+    }
+  }
+
+  if (loading) return (
+    <main className="inner-page cabinet-page">
+      <section className="page-intro container">
+        <h1 role="status">Загружаем профиль…</h1>
+      </section>
+    </main>
+  );
 
   if (!user) {
     return (
@@ -49,10 +72,11 @@ export default function CabinetPage() {
           <Link className="primary-link" href="/quests">
             К квестам <span aria-hidden="true">→</span>
           </Link>
-          <button className="ghost-button" type="button" onClick={logout}>
-            Выйти
+          <button className="ghost-button" type="button" onClick={handleLogout} disabled={pending}>
+            {pending ? "Выходим…" : "Выйти"}
           </button>
         </div>
+        {error && <p className="form-error" role="alert">{error}</p>}
       </section>
     </main>
   );

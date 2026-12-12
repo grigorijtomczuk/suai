@@ -2,24 +2,26 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState, type FormEvent } from "react";
+import { useState, type SubmitEvent } from "react";
 
-import { useDemoAuth } from "@/app/providers/DemoAuthProvider";
+import { useAuth } from "@/app/providers/AuthProvider";
 
 export default function RegisterPage() {
   const router = useRouter();
-  const { register } = useDemoAuth();
+  const { register } = useAuth();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [passwordConfirmation, setPasswordConfirmation] = useState("");
   const [error, setError] = useState("");
+  const [pending, setPending] = useState(false);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (pending) return;
 
-    if (!name.trim()) {
-      setError("Введите имя.");
+    if (name.trim().length < 2 || name.trim().length > 80) {
+      setError("Имя должно содержать от 2 до 80 символов.");
       return;
     }
 
@@ -40,19 +42,21 @@ export default function RegisterPage() {
     }
 
     setError("");
-    register(name, email);
-    router.push("/cabinet");
+    setPending(true);
+    try {
+      await register(name, email, password, passwordConfirmation);
+      router.push("/cabinet");
+    } catch (error) {
+      setError(error instanceof Error ? error.message : "Не удалось создать профиль. Попробуйте ещё раз.");
+    } finally {
+      setPending(false);
+    }
   }
 
   return (
     <main className="auth-page">
       <section className="auth-panel">
         <h1>Новый профиль</h1>
-
-        <p className="beta-note">
-          <strong>Демо-режим.</strong> Используйте тестовые данные.
-          Профиль исчезнет после обновления страницы.
-        </p>
 
         <form className="auth-form" onSubmit={handleSubmit} noValidate>
           <div className="form-field">
@@ -62,6 +66,8 @@ export default function RegisterPage() {
               name="name"
               type="text"
               autoComplete="name"
+              minLength={2}
+              maxLength={80}
               value={name}
               onChange={(event) => setName(event.target.value)}
               required
@@ -110,8 +116,8 @@ export default function RegisterPage() {
               {error}
             </p>
           )}
-          <button className="primary-button" type="submit">
-            Создать профиль
+          <button className="primary-button" type="submit" disabled={pending}>
+            {pending ? "Создаём профиль…" : "Создать профиль"}
           </button>
         </form>
 

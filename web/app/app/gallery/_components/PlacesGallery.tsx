@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { Quest } from "@/app/data/quests";
+import { useAuth } from "@/app/providers/AuthProvider";
 import PhotoModal from "./PhotoModal";
 import PhotoMap from "./PhotoMap";
 import styles from "./PlacesGallery.module.css";
@@ -17,8 +18,21 @@ const photoSizes = [
 ].join(", ");
 
 export default function PlacesGallery({ quests }: { quests: Quest[] }) {
+  const { user } = useAuth();
+  // Смена аккаунта сбрасывает только клиентское представление избранного.
+  return <Gallery key={user?.id ?? "guest"} quests={quests} userId={user?.id} />;
+}
+
+function Gallery({ quests, userId }: {
+  quests: Quest[];
+  userId: string | undefined;
+}) {
   const [selected, setSelected] = useState<Quest | null>(null);
   const [favorites, setFavorites] = useState(() => new Set<string>());
+  const [favoriteStatus, setFavoriteStatus] = useState<"loading" | "ready" | "error">("loading");
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState("");
+  const [loadAttempt, setLoadAttempt] = useState(0);
   const returnFocus = useRef<HTMLElement | null>(null);
   const mapHeading = useRef<HTMLHeadingElement>(null);
 
@@ -29,17 +43,54 @@ export default function PlacesGallery({ quests }: { quests: Quest[] }) {
 
   function close() {
     setSelected(null);
+    setError("");
     const target = returnFocus.current;
     requestAnimationFrame(() => target?.focus({ preventScroll: true }));
   }
 
-  function toggleFavorite(id: string) {
-    setFavorites((previous) => {
-      const next = new Set(previous);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
+  useEffect(() => {
+    if (!userId) return;
+    const controller = new AbortController();
+    fetch("/api/favorites", { signal: controller.signal })
+      .then(async (response) => {
+        if (!response.ok) throw new Error("Не удалось загрузить избранное.");
+        const data = await response.json() as { favorites: string[] };
+        if (!controller.signal.aborted) {
+          setFavorites(new Set(data.favorites));
+          setFavoriteStatus("ready");
+        }
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setFavoriteStatus("error");
+      });
+    return () => controller.abort();
+  }, [userId, loadAttempt]);
+
+  async function toggleFavorite(id: string) {
+    if (!userId || pending || favoriteStatus !== "ready") return;
+    const remove = favorites.has(id);
+    setPending(true);
+    setError("");
+    try {
+      const response = await fetch(`/api/favorites/${encodeURIComponent(id)}`, {
+        method: remove ? "DELETE" : "POST",
+      });
+      if (response.status === 401) {
+        setError("Войдите в профиль снова.");
+        return;
+      }
+      if (!response.ok) throw new Error("Favorite update failed");
+      setFavorites((previous) => {
+        const next = new Set(previous);
+        if (remove) next.delete(id);
+        else next.add(id);
+        return next;
+      });
+    } catch {
+      setError("Не удалось обновить избранное. Попробуйте ещё раз.");
+    } finally {
+      setPending(false);
+    }
   }
 
   return (
@@ -70,6 +121,10 @@ export default function PlacesGallery({ quests }: { quests: Quest[] }) {
       </section>
       {selected && (
         <PhotoModal quest={selected} favorite={favorites.has(selected.id)}
+          pending={pending || favoriteStatus === "loading"}
+          loadingFailed={favoriteStatus === "error"}
+          error={error}
+          onRetry={() => { setFavoriteStatus("loading"); setLoadAttempt((attempt) => attempt + 1); }}
           onToggle={() => toggleFavorite(selected.id)} onClose={close} />
       )}
     </>

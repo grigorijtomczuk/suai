@@ -617,23 +617,17 @@ button:focus-visible {
   overflow-wrap: anywhere;
 }
 
-.beta-note {
-  margin-block: 24px 32px;
-  padding: 14px 16px;
-  color: var(--muted);
-  background: var(--paper);
-  border: 2px dashed var(--ink);
-  border-radius: var(--radius-sm);
-  font-size: 0.92rem;
-}
-
-.beta-note strong {
-  color: var(--ink);
-}
-
 .auth-form {
+  margin-top: 32px;
   display: grid;
   gap: 20px;
+}
+
+.auth-form button:disabled,
+.primary-button:disabled,
+.ghost-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
 }
 
 .form-field {
