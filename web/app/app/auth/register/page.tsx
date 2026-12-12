@@ -45,7 +45,7 @@ export default function RegisterPage() {
     setPending(true);
     try {
       await register(name, email, password, passwordConfirmation);
-      router.push("/cabinet");
+      router.push("/gallery");
     } catch (error) {
       setError(error instanceof Error ? error.message : "Не удалось создать профиль. Попробуйте ещё раз.");
     } finally {

@@ -2,31 +2,25 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import type { Quest } from "@/app/data/quests";
+import type { QuestDTO } from "@/app/lib/contracts";
 import { useAuth } from "@/app/providers/AuthProvider";
 import Modal from "@/app/ui/Modal";
 import styles from "./PhotoModal.module.css";
 
 export default function PhotoModal({
 	quest,
-	favorite,
 	pending,
-	loadingFailed,
 	error,
-	onRetry,
 	onToggle,
 	onClose,
 }: {
-	quest: Quest;
-	favorite: boolean;
+	quest: QuestDTO;
 	pending: boolean;
-	loadingFailed: boolean;
 	error: string;
-	onRetry: () => void;
 	onToggle: () => void;
 	onClose: () => void;
 }) {
-	const { user, loading } = useAuth();
+	const { user } = useAuth();
 	return (
 		<Modal titleId="quest-photo-title" className={styles.dialog} onClose={onClose}>
 			<div className={styles.panel}>
@@ -47,12 +41,12 @@ export default function PhotoModal({
 				<p>{quest.summary}</p>
 				<p className={styles.address}>{quest.address}</p>
 				<div className={styles.actions}>
-					<Link className="secondary-link" href={`/quests/${quest.id}`}>
+					<Link className="secondary-link" href={`/quests/${quest.slug}`}>
 						О квесте
 					</Link>
-					{loading ? <span role="status">Загружаем профиль…</span> : user ? (
-						<button type="button" className="primary-button" onClick={loadingFailed ? onRetry : onToggle} disabled={pending}>
-							{pending ? "Загрузка…" : loadingFailed ? "Повторить загрузку" : favorite ? "Убрать из избранного" : "В избранное"}
+					{user ? (
+						<button type="button" className="primary-button" onClick={onToggle} disabled={pending}>
+							{pending ? "Сохраняем…" : quest.isFavorite ? "Убрать из избранного" : "В избранное"}
 						</button>
 					) : (
 						<Link className="primary-link" href="/auth/login">
@@ -60,12 +54,11 @@ export default function PhotoModal({
 						</Link>
 					)}
 				</div>
-				{user && favorite && (
+				{user && quest.isFavorite && (
 					<p className={styles.note} role="status">
 						Квест в избранном.
 					</p>
 				)}
-				{user && loadingFailed && <p className="form-error" role="alert">Не удалось загрузить избранное.</p>}
 				{user && error && <p className="form-error" role="alert">{error}</p>}
 			</div>
 		</Modal>

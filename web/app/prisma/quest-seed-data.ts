@@ -1,23 +1,7 @@
-// Тип описывает одну предметную сущность каталога городских квестов.
-export type Quest = {
-	id: string;
-	title: string;
-	summary: string;
-	genre: string;
-	difficulty: string;
-	duration: number;
-	teamSize: string;
-	address: string;
-	image: string;
-	imageAlt: string;
-	latitude: number;
-	longitude: number;
-};
-
-// Учебные данные хранятся в TypeScript-файле и не являются базой данных.
-export const quests: Quest[] = [
+// Исходные данные для воспроизводимого наполнения PostgreSQL.
+export const questSeeds = [
 	{
-		id: "midnight-archive",
+		slug: "midnight-archive",
 		title: "Полуночный архив",
 		summary: "Раскройте тайну исчезнувшего архивариуса, пока старые часы не пробили полночь.",
 		genre: "Детектив",
@@ -31,7 +15,7 @@ export const quests: Quest[] = [
 		longitude: 30.3499,
 	},
 	{
-		id: "neva-signal",
+		slug: "neva-signal",
 		title: "Сигнал над Невой",
 		summary: "Найдите источник загадочного радиосигнала в атмосферной экспедиции по городу.",
 		genre: "Приключение",
@@ -45,7 +29,7 @@ export const quests: Quest[] = [
 		longitude: 30.3279,
 	},
 	{
-		id: "clockwork-house",
+		slug: "clockwork-house",
 		title: "Дом часовщика",
 		summary: "Запустите остановившийся механизм дома и верните его хозяину потерянное время.",
 		genre: "Детектив",
@@ -59,8 +43,3 @@ export const quests: Quest[] = [
 		longitude: 30.324,
 	},
 ];
-
-// Поиск вынесен в функцию, чтобы каталог и динамическая страница работали с одними данными.
-export function getQuest(id: string): Quest | undefined {
-	return quests.find((quest) => quest.id === id);
-}

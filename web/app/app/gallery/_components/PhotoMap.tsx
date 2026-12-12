@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import type { Quest } from "@/app/data/quests";
+import { memo, useEffect, useRef, useState } from "react";
+import type { QuestDTO } from "@/app/lib/contracts";
 import styles from "./PhotoMap.module.css";
 
 type Point = [number, number];
@@ -71,10 +71,12 @@ function loadApi(apiKey: string): Promise<YMaps> {
   return apiPromise;
 }
 
-export default function PhotoMap({ quests, onSelect }: {
-  quests: Quest[];
-  onSelect: (quest: Quest) => void;
-}) {
+type MapProps = {
+  quests: QuestDTO[];
+  onSelect: (slug: string) => void;
+};
+
+function PhotoMap({ quests, onSelect }: MapProps) {
   const container = useRef<HTMLDivElement>(null);
   const [nearViewport, setNearViewport] = useState(false);
   const [status, setStatus] = useState(key ? "loading" : "unavailable");
@@ -124,7 +126,7 @@ export default function PhotoMap({ quests, onSelect }: {
           { hintContent: quest.title },
           { openBalloonOnClick: false },
         );
-        const select = () => onSelect(quest);
+        const select = () => onSelect(quest.slug);
         mark.events.add("click", select);
         removeListeners.push(() => mark.events.remove("click", select));
         map.geoObjects.add(mark);
@@ -157,3 +159,14 @@ export default function PhotoMap({ quests, onSelect }: {
     </div>
   );
 }
+
+// Изменение isFavorite не требует пересоздавать карту и сбрасывать её масштаб.
+export default memo(PhotoMap, (before, after) =>
+  before.onSelect === after.onSelect &&
+  before.quests.length === after.quests.length &&
+  before.quests.every((quest, index) => {
+    const next = after.quests[index];
+    return quest.slug === next.slug && quest.title === next.title &&
+      quest.latitude === next.latitude && quest.longitude === next.longitude;
+  })
+);

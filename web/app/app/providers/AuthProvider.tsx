@@ -1,12 +1,14 @@
 "use client";
 
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import type { UserDTO } from "@/app/lib/contracts";
 
-type User = { id: string; name: string; email: string };
-type AuthResponse = { user: User | null; errors?: string[] };
+type AuthResponse = { user?: UserDTO | null; error?: string; errors?: string[] };
+type Session = { user: UserDTO; status: "authenticated" } | { user: null; status: "loading" | "guest" };
 type AuthContextValue = {
-  user: User | null;
-  loading: boolean;
+  user: UserDTO | null;
+  status: Session["status"];
+  refresh: () => Promise<void>;
   login: (email: string, password: string) => Promise<void>;
   register: (name: string, email: string, password: string, confirmPassword: string) => Promise<void>;
   logout: () => Promise<void>;
@@ -15,26 +17,29 @@ type AuthContextValue = {
 const AuthContext = createContext<AuthContextValue | null>(null);
 
 export default function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [session, setSession] = useState<Session>({ user: null, status: "loading" });
   const revision = useRef(0);
 
-  // Запрашиваем профиль по cookie при загрузке страницы; состояние UI не даёт прав доступа.
+  // Поздний ответ проверки сессии не должен отменять новый вход или выход.
+  const refresh = useCallback(async (signal?: AbortSignal) => {
+    const request = ++revision.current;
+    let user: UserDTO | null = null;
+    try {
+      const response = await fetch("/api/auth/me", { cache: "no-store", signal });
+      if (response.ok) user = (await response.json() as AuthResponse).user ?? null;
+    } catch {
+      // Публичные страницы остаются доступными при ошибке проверки профиля.
+    }
+    if (!signal?.aborted && request === revision.current) {
+      setSession(user ? { user, status: "authenticated" } : { user: null, status: "guest" });
+    }
+  }, []);
+
   useEffect(() => {
     const controller = new AbortController();
-    const currentRevision = revision.current;
-    fetch("/api/auth/me", { signal: controller.signal })
-      .then(async (response) => {
-        if (!response.ok) throw new Error("Не удалось загрузить профиль.");
-        const data = await response.json() as AuthResponse;
-        if (!controller.signal.aborted && revision.current === currentRevision) setUser(data.user);
-      })
-      .catch(() => {})
-      .finally(() => {
-        if (!controller.signal.aborted && revision.current === currentRevision) setLoading(false);
-      });
+    void refresh(controller.signal);
     return () => controller.abort();
-  }, []);
+  }, [refresh]);
 
   async function authenticate(action: "login" | "register", fields: Record<string, string>) {
     const response = await fetch(`/api/auth/${action}`, {
@@ -45,23 +50,23 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
       throw new Error("Не удалось связаться с QuestCity. Попробуйте ещё раз.");
     });
     const data = await response.json().catch(() => null) as AuthResponse | null;
-    if (!response.ok || !data?.user) throw new Error(data?.errors?.join(" ") || "Попробуйте ещё раз.");
+    if (!response.ok || !data?.user) {
+      throw new Error(data?.errors?.join(" ") || data?.error || "Попробуйте ещё раз.");
+    }
     revision.current++;
-    setUser(data.user);
-    setLoading(false);
+    setSession({ user: data.user, status: "authenticated" });
   }
 
   async function logout() {
     const response = await fetch("/api/auth/logout", { method: "POST" });
     if (!response.ok) throw new Error("Не удалось выйти. Попробуйте ещё раз.");
     revision.current++;
-    setUser(null);
-    setLoading(false);
+    setSession({ user: null, status: "guest" });
   }
 
   return (
     <AuthContext.Provider value={{
-      user, loading, logout,
+      ...session, refresh, logout,
       login: (email, password) => authenticate("login", { email, password }),
       register: (name, email, password, confirmPassword) =>
         authenticate("register", { name, email, password, confirmPassword }),

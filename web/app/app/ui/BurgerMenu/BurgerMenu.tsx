@@ -19,7 +19,7 @@ export default function BurgerMenu() {
   const pathname = usePathname();
   const [openedOn, setOpenedOn] = useState<string | null>(null);
   const open = openedOn === pathname;
-  const { user, logout, loading } = useAuth();
+  const { user, logout, status } = useAuth();
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
   const close = () => setOpenedOn(null);
@@ -69,7 +69,7 @@ export default function BurgerMenu() {
               ))}
             </nav>
             <div className={styles.account}>
-              {loading ? <span role="status">Загружаем профиль…</span> : user ? (
+              {status === "loading" ? <span role="status">Загружаем профиль…</span> : user ? (
                 <>
                   <strong>{user.name}</strong>
                   <button type="button" className="ghost-button" onClick={handleLogout} disabled={pending}>{pending ? "Выходим…" : "Выйти"}</button>

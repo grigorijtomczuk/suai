@@ -1,7 +1,7 @@
 import "dotenv/config";
 import { hash } from "bcrypt";
 import { prisma } from "../app/lib/prisma";
-import { quests } from "../app/data/quests";
+import { questSeeds } from "./quest-seed-data";
 
 async function main() {
   const email = process.env.SEED_EMAIL?.trim().toLowerCase();
@@ -18,12 +18,12 @@ async function main() {
     create: { name: "Тестовый игрок", email, passwordHash },
   });
 
-  // Сохраняем исходный каталог ЛР3, сопоставляя его id с уникальным slug.
-  for (const { id: slug, ...data } of quests) {
+  // Сохраняем исходный каталог ЛР3, обновляя каждую запись по slug.
+  for (const { slug, ...data } of questSeeds) {
     await prisma.quest.upsert({ where: { slug }, update: data, create: { slug, ...data } });
   }
 
-  const quest = await prisma.quest.findUniqueOrThrow({ where: { slug: quests[0].id } });
+  const quest = await prisma.quest.findUniqueOrThrow({ where: { slug: questSeeds[0].slug } });
   await prisma.favoriteQuest.upsert({
     where: { userId_questId: { userId: user.id, questId: quest.id } },
     update: {},

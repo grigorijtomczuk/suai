@@ -33,7 +33,7 @@ export default function LoginPage() {
 		setPending(true);
 		try {
 			await login(email, password);
-			router.push("/cabinet");
+			router.push("/gallery");
 		} catch (error) {
 			setError(error instanceof Error ? error.message : "Не удалось войти. Попробуйте ещё раз.");
 		} finally {

@@ -7,7 +7,7 @@ import { useAuth } from "@/app/providers/AuthProvider";
 
 // Кабинет сам выбирает, что показать гостю и вошедшему пользователю.
 export default function CabinetPage() {
-  const { user, logout, loading } = useAuth();
+  const { user, logout, status } = useAuth();
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
 
@@ -23,7 +23,7 @@ export default function CabinetPage() {
     }
   }
 
-  if (loading) return (
+  if (status === "loading") return (
     <main className="inner-page cabinet-page">
       <section className="page-intro container">
         <h1 role="status">Загружаем профиль…</h1>

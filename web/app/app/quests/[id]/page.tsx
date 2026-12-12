@@ -1,17 +1,15 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { getQuest, quests } from "@/app/data/quests";
-
-// Известные id позволяют заранее подготовить динамические страницы при сборке.
-export function generateStaticParams() {
-	return quests.map((quest) => ({ id: quest.id }));
-}
+import { prisma } from "@/app/lib/prisma";
 
 export default async function QuestPage({ params }: { params: Promise<{ id: string }> }) {
 	// В актуальном App Router params является Promise и читается через await.
 	const { id } = await params;
-	const quest = getQuest(id);
+	const quest = await prisma.quest.findUnique({
+		where: { slug: id },
+		select: { genre: true, title: true, summary: true, difficulty: true, duration: true, teamSize: true, address: true },
+	});
 
 	if (!quest) {
 		notFound();
