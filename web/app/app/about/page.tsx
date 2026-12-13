@@ -1,3 +1,4 @@
+import { IconArrowRight } from "@tabler/icons-react";
 import Link from "next/link";
 
 // Массив позволяет выводить однотипные пункты без повторения разметки.
@@ -51,7 +52,7 @@ export default function AboutPage() {
 
       <footer className="about-footer container">
         <Link className="primary-link" href="/quests">
-          Смотреть квесты <span aria-hidden="true">→</span>
+          Смотреть квесты <IconArrowRight size={20} aria-hidden="true" />
         </Link>
       </footer>
     </main>

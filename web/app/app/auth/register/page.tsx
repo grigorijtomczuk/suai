@@ -1,5 +1,6 @@
 "use client";
 
+import FormError from "@/app/ui/FormError";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type SubmitEvent } from "react";
@@ -45,7 +46,7 @@ export default function RegisterPage() {
     setPending(true);
     try {
       await register(name, email, password, passwordConfirmation);
-      router.push("/gallery");
+      router.push("/quests");
     } catch (error) {
       setError(error instanceof Error ? error.message : "Не удалось создать профиль. Попробуйте ещё раз.");
     } finally {
@@ -112,9 +113,7 @@ export default function RegisterPage() {
             />
           </div>
           {error && (
-            <p className="form-error" role="alert">
-              {error}
-            </p>
+            <FormError>{error}</FormError>
           )}
           <button className="primary-button" type="submit" disabled={pending}>
             {pending ? "Создаём профиль…" : "Создать профиль"}

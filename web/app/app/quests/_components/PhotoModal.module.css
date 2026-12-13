@@ -1,0 +1,66 @@
+.dialog {
+	--gutter: clamp(8px, 3vw, 24px);
+	position: fixed;
+	inset: 0;
+	margin: auto;
+	width: min(720px, calc(100% - 2 * var(--gutter)));
+	max-width: none;
+	max-height: calc(100dvh - 2 * var(--gutter));
+	padding: 0;
+	color: var(--ink);
+	background: var(--surface);
+	border: var(--stroke);
+	border-radius: var(--radius);
+	overscroll-behavior: contain;
+	overflow-y: auto;
+}
+.dialog::backdrop {
+	background: rgb(20 20 19 / 76%);
+}
+.panel {
+	display: grid;
+	gap: 12px;
+	padding: clamp(12px, 4vw, 26px);
+}
+.heading {
+	position: sticky;
+	top: 0;
+	z-index: 1;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	background: var(--surface);
+	padding-bottom: 12px;
+}
+.heading h2 {
+	flex: 1;
+	min-width: 0;
+	font-size: clamp(1.15rem, 3.4vw, 1.8rem);
+	overflow-wrap: anywhere;
+}
+.photo {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 3 / 2;
+	max-height: 48dvh;
+	object-fit: cover;
+	border-radius: var(--radius-sm);
+	border: var(--stroke);
+}
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+}
+.actions button {
+	margin: 0;
+}
+.address,
+.note {
+	color: var(--muted);
+	font-size: 0.95rem;
+}

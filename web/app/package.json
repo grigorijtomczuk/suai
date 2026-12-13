@@ -20,6 +20,7 @@
   },
   "dependencies": {
     "@prisma/client": "6.19.2",
+    "@tabler/icons-react": "^3.57.0",
     "bcrypt": "^6.0.0",
     "dotenv": "18.0.10",
     "jose": "^6.3.1",

@@ -1,14 +1,20 @@
+import { IconArrowLeft } from "@tabler/icons-react";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { prisma } from "@/app/lib/prisma";
+import DetailFavorite from "../_components/DetailFavorite";
 
 export default async function QuestPage({ params }: { params: Promise<{ id: string }> }) {
 	// В актуальном App Router params является Promise и читается через await.
 	const { id } = await params;
 	const quest = await prisma.quest.findUnique({
 		where: { slug: id },
-		select: { genre: true, title: true, summary: true, difficulty: true, duration: true, teamSize: true, address: true },
+		select: {
+			genre: true, title: true, summary: true, difficulty: true, duration: true,
+			teamSize: true, address: true, image: true, imageAlt: true,
+		},
 	});
 
 	if (!quest) {
@@ -22,6 +28,11 @@ export default async function QuestPage({ params }: { params: Promise<{ id: stri
 				<h1>{quest.title}</h1>
 				<p>{quest.summary}</p>
 			</section>
+
+			<div className="quest-detail__media container">
+				<Image className="quest-detail__photo" src={quest.image} alt={quest.imageAlt}
+					fill sizes="(min-width: 1228px) 1180px, 100vw" preload />
+			</div>
 
 			<section className="detail-panel container" aria-label="Параметры квеста">
 				<dl className="detail-grid">
@@ -42,9 +53,12 @@ export default async function QuestPage({ params }: { params: Promise<{ id: stri
 						<dd>{quest.address}</dd>
 					</div>
 				</dl>
-				<Link className="secondary-link" href="/quests">
-					<span aria-hidden="true">←</span> Вернуться к каталогу
-				</Link>
+				<div className="quest-detail__actions">
+					<DetailFavorite slug={id} title={quest.title} />
+					<Link className="text-link" href="/quests">
+						<IconArrowLeft size={20} aria-hidden="true" /> Вернуться к каталогу
+					</Link>
+				</div>
 			</section>
 		</main>
 	);

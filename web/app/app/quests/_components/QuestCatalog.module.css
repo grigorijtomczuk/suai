@@ -1,0 +1,87 @@
+.layout {
+  display: grid;
+  align-items: start;
+  gap: clamp(32px, 5vw, 56px);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+}
+
+.card {
+  position: relative;
+  min-width: 0;
+  border: var(--stroke);
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.openCard {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--radius) - 3px);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .openCard:hover .copy strong { text-decoration: underline; text-underline-offset: .15em; }
+}
+
+.photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: calc(var(--radius) - 3px) calc(var(--radius) - 3px) 0 0;
+  border-bottom: var(--stroke);
+}
+
+.photo img { object-fit: cover; }
+
+.copy {
+  display: grid;
+  gap: 8px;
+  padding: 14px 16px 18px;
+  overflow-wrap: anywhere;
+}
+
+.copy strong { font-family: var(--font-display-stack); font-size: 1.15rem; }
+.cardMeta { font-size: .82rem; font-weight: 800; color: var(--muted); }
+.cardFavorite { position: absolute; inset: 10px 10px auto auto; }
+.cardError { margin: 0 12px 12px; }
+.feedback { display: grid; gap: 12px; }
+.mapSection { min-width: 0; }
+.mapSection h2 { margin-bottom: 12px; font-size: clamp(1.25rem, 2.4vw, 1.8rem); }
+
+.savedSection { margin-top: clamp(40px, 7vw, 72px); }
+.savedSection h2 { margin-bottom: 20px; font-size: clamp(1.4rem, 3vw, 2rem); }
+.savedSection .feedback { justify-items: start; }
+
+@media (min-width: 580px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: clamp(24px, 2.8vw, 40px);
+  }
+
+  .mapSection {
+    position: sticky;
+    top: 96px;
+    align-self: start;
+  }
+
+  .savedSection .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

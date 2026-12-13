@@ -88,8 +88,10 @@ to check migration history and `npm run db:studio` to inspect data locally.
 | POST /api/favorites/:slug | 201 `{ favorite: true }` | 401, 404, 500 |
 | DELETE /api/favorites/:slug | 200 `{ deleted: number }` | 401, 404, 500 |
 
+`/quests` combines the gallery, map and catalog. `/gallery` redirects to it.
 `UserDTO` contains id, name and email. `QuestDTO` contains the ID, slug,
-gallery fields, numeric coordinates and the current user's `isFavorite`.
+card fields, numeric coordinates and the current user's `isFavorite`.
+Pass `?slug=midnight-archive` to load the favorite state for a quest detail page.
 
 With the migrated and seeded local database running:
 

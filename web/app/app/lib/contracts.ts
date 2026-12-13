@@ -5,6 +5,9 @@ export type QuestDTO = {
   slug: string;
   title: string;
   summary: string;
+  genre: string;
+  difficulty: string;
+  duration: number;
   address: string;
   image: string;
   imageAlt: string;

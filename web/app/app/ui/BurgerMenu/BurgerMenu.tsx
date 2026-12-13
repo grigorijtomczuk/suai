@@ -1,5 +1,8 @@
 "use client";
 
+import FormError from "@/app/ui/FormError";
+import { IconMenu2 } from "@tabler/icons-react";
+import DialogCloseButton from "@/app/ui/DialogCloseButton";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -9,8 +12,7 @@ import styles from "./styles.module.css";
 
 const links = [
   ["/start", "Главная"],
-  ["/quests", "Квесты"],
-  ["/gallery", "Фотогалерея"],
+  ["/quests", "Каталог"],
   ["/about", "О сервисе"],
   ["/cabinet", "Кабинет"],
 ];
@@ -43,14 +45,14 @@ export default function BurgerMenu() {
         <Link className="brand" href="/start" aria-label="QuestCity — на главную">
           Quest<span>City</span>
         </Link>
-        <Link className={styles.quickLink} href="/gallery" aria-current={pathname === "/gallery" ? "page" : undefined}>
-          Фотогалерея
+        <Link className={styles.quickLink} href="/quests" aria-current={
+          pathname === "/quests" ? "page" : pathname.startsWith("/quests/") ? "location" : undefined
+        }>
+          Каталог
         </Link>
         <button className={styles.trigger} type="button" aria-expanded={open}
           aria-controls="site-menu" onClick={() => setOpenedOn(pathname)}>
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-            <path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-          </svg>
+          <IconMenu2 size={20} aria-hidden="true" />
           Меню
         </button>
       </div>
@@ -59,7 +61,7 @@ export default function BurgerMenu() {
           <div className={styles.panel}>
             <div className={styles.heading}>
               <h2 id="site-menu-title">Меню</h2>
-              <button type="button" className="ghost-button" data-initial-focus onClick={close}>Закрыть</button>
+              <DialogCloseButton onClose={close} />
             </div>
             <nav aria-label="Основная навигация" className={styles.links}>
               {links.map(([href, label]) => (
@@ -79,7 +81,7 @@ export default function BurgerMenu() {
                   aria-current={pathname === "/auth/login" ? "page" : undefined}>Войти</Link>
               )}
             </div>
-            {error && <p className="form-error" role="alert">{error}</p>}
+            {error && <FormError>{error}</FormError>}
           </div>
         </Modal>
       ) : <div id="site-menu" hidden />}

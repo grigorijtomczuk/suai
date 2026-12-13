@@ -1,15 +1,5 @@
-import type { Metadata } from "next";
-import PlacesGallery from "./_components/PlacesGallery";
+import { permanentRedirect } from "next/navigation";
 
-export const metadata: Metadata = { title: "Фотогалерея | QuestCity" };
-
-export default function GalleryPage() {
-  return (
-    <main className="inner-page">
-      <header className="page-intro container">
-        <h1>Фотогалерея квестов</h1>
-      </header>
-      <PlacesGallery />
-    </main>
-  );
+export default function GalleryRedirect() {
+  permanentRedirect("/quests");
 }

@@ -1,5 +1,9 @@
 "use client";
 
+import FormError from "@/app/ui/FormError";
+import { IconArrowRight } from "@tabler/icons-react";
+import DialogCloseButton from "@/app/ui/DialogCloseButton";
+import FavoriteControl from "./FavoriteControl";
 import Image from "next/image";
 import Link from "next/link";
 import type { QuestDTO } from "@/app/lib/contracts";
@@ -26,9 +30,7 @@ export default function PhotoModal({
 			<div className={styles.panel}>
 				<div className={styles.heading}>
 					<h2 id="quest-photo-title">{quest.title}</h2>
-					<button type="button" className="ghost-button" data-initial-focus onClick={onClose}>
-						Закрыть
-					</button>
+					<DialogCloseButton onClose={onClose} />
 				</div>
 				<Image
 					src={quest.image}
@@ -42,24 +44,16 @@ export default function PhotoModal({
 				<p className={styles.address}>{quest.address}</p>
 				<div className={styles.actions}>
 					<Link className="secondary-link" href={`/quests/${quest.slug}`}>
-						О квесте
+						О квесте <IconArrowRight size={20} aria-hidden="true" />
 					</Link>
-					{user ? (
-						<button type="button" className="primary-button" onClick={onToggle} disabled={pending}>
-							{pending ? "Сохраняем…" : quest.isFavorite ? "Убрать из избранного" : "В избранное"}
-						</button>
-					) : (
-						<Link className="primary-link" href="/auth/login">
-							Войти для сохранения
-						</Link>
-					)}
+					<FavoriteControl
+						title={quest.title}
+						favorite={quest.isFavorite}
+						pending={pending}
+						onToggle={onToggle}
+					/>
 				</div>
-				{user && quest.isFavorite && (
-					<p className={styles.note} role="status">
-						Квест в избранном.
-					</p>
-				)}
-				{user && error && <p className="form-error" role="alert">{error}</p>}
+				{user && error && <FormError>{error}</FormError>}
 			</div>
 		</Modal>
 	);

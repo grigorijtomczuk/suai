@@ -1,5 +1,6 @@
 "use client";
 
+import FormError from "@/app/ui/FormError";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type SubmitEvent } from "react";
@@ -33,7 +34,7 @@ export default function LoginPage() {
 		setPending(true);
 		try {
 			await login(email, password);
-			router.push("/gallery");
+			router.push("/quests");
 		} catch (error) {
 			setError(error instanceof Error ? error.message : "Не удалось войти. Попробуйте ещё раз.");
 		} finally {
@@ -73,9 +74,7 @@ export default function LoginPage() {
 						/>
 					</div>
 					{error && (
-						<p className="form-error" role="alert">
-							{error}
-						</p>
+						<FormError>{error}</FormError>
 					)}
 					<button className="primary-button" type="submit" disabled={pending}>
 						{pending ? "Входим…" : "Войти"}

@@ -1,8 +1,11 @@
 "use client";
 
+import FormError from "@/app/ui/FormError";
+import { IconArrowRight } from "@tabler/icons-react";
 import Link from "next/link";
 import { useState } from "react";
 
+import SavedQuests from "@/app/quests/_components/SavedQuests";
 import { useAuth } from "@/app/providers/AuthProvider";
 
 // Кабинет сам выбирает, что показать гостю и вошедшему пользователю.
@@ -40,7 +43,7 @@ export default function CabinetPage() {
 
         <section className="profile-card profile-card--guest container">
           <Link className="primary-link" href="/auth/login">
-            Войти <span aria-hidden="true">→</span>
+            Войти <IconArrowRight size={20} aria-hidden="true" />
           </Link>
           <p className="auth-switch">
             Ещё нет профиля?{" "}
@@ -70,14 +73,15 @@ export default function CabinetPage() {
         </dl>
         <div className="profile-actions">
           <Link className="primary-link" href="/quests">
-            К квестам <span aria-hidden="true">→</span>
+            К квестам <IconArrowRight size={20} aria-hidden="true" />
           </Link>
           <button className="ghost-button" type="button" onClick={handleLogout} disabled={pending}>
             {pending ? "Выходим…" : "Выйти"}
           </button>
         </div>
-        {error && <p className="form-error" role="alert">{error}</p>}
+        {error && <FormError>{error}</FormError>}
       </section>
+      <SavedQuests key={user.id} />
     </main>
   );
 }
