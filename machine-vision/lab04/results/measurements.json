@@ -1,0 +1,88 @@
+{
+  "frame": "0012",
+  "opencv": "4.12.0",
+  "shape": [
+    640,
+    640,
+    3
+  ],
+  "scene_shape": [
+    488,
+    640
+  ],
+  "padding": [
+    76,
+    76,
+    0,
+    0
+  ],
+  "canny": {
+    "(50, 150)": 73269,
+    "(130, 240)": 13832
+  },
+  "all_contours": 93,
+  "retained": [
+    {
+      "area": 86493.5,
+      "perimeter": 1801.605119228363,
+      "bbox": [
+        92,
+        152,
+        441,
+        270
+      ]
+    }
+  ],
+  "contour_pixels": 87369,
+  "color_mean_rgb": [
+    136.8291957101489,
+    161.95976833888452,
+    168.5347205530566
+  ],
+  "orb": {
+    "angle": 25,
+    "original": 60,
+    "rotated": 60,
+    "mutual": 36,
+    "verified": 33,
+    "median_residual": 0.7089297736534533
+  },
+  "thresholds": {
+    "60": {
+      "pixels": 284939,
+      "intersection": 78308,
+      "outside": 206631,
+      "iou": 0.26635374149659863,
+      "coverage": 0.8962904462681272
+    },
+    "75": {
+      "pixels": 258831,
+      "intersection": 74887,
+      "outside": 183944,
+      "iou": 0.27601699881686464,
+      "coverage": 0.8571346816376518
+    },
+    "90": {
+      "pixels": 220808,
+      "intersection": 70446,
+      "outside": 150362,
+      "iou": 0.2963265203107714,
+      "coverage": 0.806304295573945
+    },
+    "105": {
+      "pixels": 176005,
+      "intersection": 65430,
+      "outside": 110575,
+      "iou": 0.3305480337873338,
+      "coverage": 0.7488926278199362
+    },
+    "120": {
+      "pixels": 132883,
+      "intersection": 60200,
+      "outside": 72683,
+      "iou": 0.3761277584784945,
+      "coverage": 0.6890315787064062
+    }
+  },
+  "best_threshold": 120
+}
