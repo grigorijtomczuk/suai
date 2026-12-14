@@ -1,0 +1,41 @@
+{
+  "frames": 1200,
+  "source_fps": 30.0,
+  "width": 640,
+  "height": 360,
+  "duration_s": 40.00000033333333,
+  "variable_intervals": false,
+  "predict": {
+    "mean_ms": 63.860431189144336,
+    "median_ms": 62.38108349498361,
+    "p95_ms": 74.80326247168705
+  },
+  "cycle": {
+    "mean_ms": 65.18794486745416,
+    "median_ms": 63.745583000127226,
+    "p95_ms": 76.35364311863667
+  },
+  "processing_fps": 15.340259645142789,
+  "over_budget_percent": 100.0,
+  "mode": {
+    "weights": "runs/lr6/v06_b/weights/best.pt",
+    "weights_sha256": "aa6862480cc49be5076a010eeea0c3cc4000469d0ab1bbd345017809d5d62c95",
+    "imgsz": 640,
+    "classes": [
+      "apple",
+      "defect",
+      "orange"
+    ],
+    "device": "cpu",
+    "torch_threads": 7,
+    "opencv_threads": 8,
+    "nms_iou": 0.7,
+    "match_iou": 0.5,
+    "blur_kernels": [
+      0,
+      3,
+      7
+    ],
+    "conf": 0.15
+  }
+}

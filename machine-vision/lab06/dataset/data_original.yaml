@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 3
+names: ['apple', 'defect', 'orange']
+
+roboflow:
+  workspace: grigorys-workspace-hn6zh
+  project: lab-5-fruit-detection
+  version: 1
+  license: Private
+  url: https://app.roboflow.com/grigorys-workspace-hn6zh/lab-5-fruit-detection/1

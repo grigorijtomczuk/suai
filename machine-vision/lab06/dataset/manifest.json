@@ -1,0 +1,607 @@
+{
+  "version": "Lab 5 Fruit Detection v1 / LR6 grouped split v1",
+  "classes": [
+    "apple",
+    "defect",
+    "orange"
+  ],
+  "counts": {
+    "train": {
+      "images": 28,
+      "boxes": {
+        "apple": 14,
+        "orange": 15,
+        "defect": 17
+      }
+    },
+    "valid": {
+      "images": 8,
+      "boxes": {
+        "apple": 4,
+        "orange": 4,
+        "defect": 6
+      }
+    },
+    "test": {
+      "images": 4,
+      "boxes": {
+        "apple": 2,
+        "orange": 2,
+        "defect": 2
+      }
+    }
+  },
+  "groups": {
+    "wood_background": [
+      "fruit_302",
+      "fruit_307"
+    ],
+    "white_mold_orange": [
+      "fruit_303",
+      "fruit_308"
+    ]
+  },
+  "archive_sha256": "e15cedfd87a660cdaa01e8eb04d92d65f09f6116ef4631efa8f57a91350555d2",
+  "images": [
+    {
+      "image": "train/images/fruit_000.jpg",
+      "original_split": "train",
+      "split": "train",
+      "width": 448,
+      "height": 426,
+      "source": "Datasets/test/freshapples/Screen Shot 2018-06-08 at 5.01.22 PM.png",
+      "sha256_rgb": "bd12592989e6b54e34705ad49da45805f4142753b7eef895afb11be9755af6fe",
+      "boxes": {
+        "apple": 1,
+        "defect": 0,
+        "orange": 0
+      }
+    },
+    {
+      "image": "train/images/fruit_002.jpg",
+      "original_split": "train",
+      "split": "train",
+      "width": 396,
+      "height": 418,
+      "source": "Datasets/test/freshapples/Screen Shot 2018-06-08 at 5.09.17 PM.png",
+      "sha256_rgb": "423d95f989696a86ecfc3052a6dfa8fdde40ed7de87cc2d85b6d233d7b1bc7be",
+      "boxes": {
+        "apple": 1,
+        "defect": 0,
+        "orange": 0
+      }
+    },
+    {
+      "image": "train/images/fruit_003.jpg",
+      "original_split": "train",
+      "split": "train",
+      "width": 214,
+      "height": 198,
+      "source": "Datasets/test/freshapples/Screen Shot 2018-06-08 at 5.10.43 PM.png",
+      "sha256_rgb": "5fb4ee3548b5b8f088471cb64ac88bbc5a3878908bbd6bcbd7344408bf475915",
+      "boxes": {
+        "apple": 1,
+        "defect": 0,
+        "orange": 0
+      }
+    },
+    {
+      "image": "valid/images/fruit_004.jpg",
+      "original_split": "valid",
+      "split": "valid",
+      "width": 312,
+      "height": 302,
+      "source": "Datasets/test/freshapples/Screen Shot 2018-06-08 at 5.15.09 PM.png",
+      "sha256_rgb": "af8a3f12ab1eb236010ff01dffaf2ee1e091c87fba136ad00b4a4eb679836e4d",
+      "boxes": {
+        "apple": 1,
+        "defect": 0,
+        "orange": 0
+      }
+    },
+    {
+      "image": "train/images/fruit_005.jpg",
+      "original_split": "train",
+      "split": "train",
+      "width": 346,
+      "height": 382,
+      "source": "Datasets/test/freshapples/Screen Shot 2018-06-08 at 5.17.58 PM.png",
+      "sha256_rgb": "270ec4bed25b0033045c19360f73965e5be4b209b7aa0fb33e1dbac3e0c2883f",
+      "boxes": {
+        "apple": 1,
+        "defect": 0,
+        "orange": 0
+      }
+    },
+    {
+      "image": "train/images/fruit_006.jpg",
+      "original_split": "train",
+      "split": "train",
+      "width": 230,
+      "height": 212,
+      "source": "Datasets/test/freshapples/Screen Shot 2018-06-08 at 5.25.43 PM.png",
+      "sha256_rgb": "33487c71db9ba477f1540e13e759665dd7fe662d8abe2cd9d46245906fa186c6",
+      "boxes": {
+        "apple": 1,
+        "defect": 0,
+        "orange": 0
+      }
+    },
+    {
+      "image": "train/images/fruit_007.jpg",
+      "original_split": "train",
+      "split": "train",
+      "width": 182,
+      "height": 180,
+      "source": "Datasets/test/freshapples/Screen Shot 2018-06-08 at 5.28.24 PM.png",
+      "sha256_rgb": "0103775b584579a9819f1f9b205c06c07726f9a10cbcc0e6eb60c900f1bad261",
+      "boxes": {
+        "apple": 1,
+        "defect": 0,
+        "orange": 0
+      }
+    },
+    {
+      "image": "valid/images/fruit_008.jpg",
+      "original_split": "valid",
+      "split": "valid",
+      "width": 414,
+      "height": 372,
+      "source": "Datasets/test/freshapples/Screen Shot 2018-06-08 at 5.32.43 PM.png",
+      "sha256_rgb": "f9a9b323cbfe5dc25c77d42d9cea2ab9363f2d8001311eb2fbfe72ab4218acb9",
+      "boxes": {
+        "apple": 1,
+        "defect": 0,
+        "orange": 0
+      }
+    },
+    {
+      "image": "train/images/fruit_011.jpg",
+      "original_split": "train",
+      "split": "train",
+      "width": 214,
+      "height": 196,
+      "source": "Datasets/test/freshapples/saltandpepper_Screen Shot 2018-06-08 at 5.09.40 PM.png",
+      "sha256_rgb": "0ec54b78afd627bd1e23e8ba3dee8829bc5e5f398c56cba8b37ea1a8788eff46",
+      "boxes": {
+        "apple": 1,
+        "defect": 0,
+        "orange": 0
+      }
+    },
+    {
+      "image": "test/images/fruit_013.jpg",
+      "original_split": "test",
+      "split": "test",
+      "width": 448,
+      "height": 426,
+      "source": "Datasets/test/freshapples/saltandpepper_Screen Shot 2018-06-08 at 5.15.52 PM.png",
+      "sha256_rgb": "ff76374691e5346f78b11ba1dc723f43f32195bfcc1aadf146a36c2c4f62bac8",
+      "boxes": {
+        "apple": 1,
+        "defect": 0,
+        "orange": 0
+      }
+    },
+    {
+      "image": "train/images/fruit_100.jpg",
+      "original_split": "train",
+      "split": "train",
+      "width": 428,
+      "height": 412,
+      "source": "Datasets/test/freshoranges/Screen Shot 2018-06-12 at 11.50.54 PM.png",
+      "sha256_rgb": "efda536ac43e9404eba615ccca7319bd6b1922d26de79c6fafa317717da5269f",
+      "boxes": {
+        "apple": 0,
+        "defect": 0,
+        "orange": 1
+      }
+    },
+    {
+      "image": "train/images/fruit_101.jpg",
+      "original_split": "train",
+      "split": "train",
+      "width": 264,
+      "height": 224,
+      "source": "Datasets/test/freshoranges/Screen Shot 2018-06-12 at 11.54.27 PM.png",
+      "sha256_rgb": "0d3285d53d341b4390bf0492c20ee48f20103c84b9aac58d3939af1663c8dad4",
+      "boxes": {
+        "apple": 0,
+        "defect": 0,
+        "orange": 1
+      }
+    },
+    {
+      "image": "train/images/fruit_104.jpg",
+      "original_split": "train",
+      "split": "train",
+      "width": 364,
+      "height": 286,
+      "source": "Datasets/test/freshoranges/Screen Shot 2018-06-13 at 12.06.43 AM.png",
+      "sha256_rgb": "e739099b6fd7212f6f3ca8613284314733224fe32ebb5331c60f4cf2155cc34c",
+      "boxes": {
+        "apple": 0,
+        "defect": 0,
+        "orange": 2
+      }
+    },
+    {
+      "image": "valid/images/fruit_105.jpg",
+      "original_split": "valid",
+      "split": "valid",
+      "width": 410,
+      "height": 350,
+      "source": "Datasets/test/freshoranges/Screen Shot 2018-06-13 at 12.09.05 AM.png",
+      "sha256_rgb": "227ba5f5462e0573b68ded4417726207661a06d28be9b64bcca5087e346f78ab",
+      "boxes": {
+        "apple": 0,
+        "defect": 0,
+        "orange": 1
+      }
+    },
+    {
+      "image": "train/images/fruit_106.jpg",
+      "original_split": "train",
+      "split": "train",
+      "width": 354,
+      "height": 322,
+      "source": "Datasets/test/freshoranges/Screen Shot 2018-06-13 at 12.14.03 AM.png",
+      "sha256_rgb": "982f477cdfca072a65cfee02ce9c2664fc4a246a84a2a38606986e31c27a8623",
+      "boxes": {
+        "apple": 0,
+        "defect": 0,
+        "orange": 1
+      }
+    },
+    {
+      "image": "train/images/fruit_109.jpg",
+      "original_split": "train",
+      "split": "train",
+      "width": 390,
+      "height": 350,
+      "source": "Datasets/test/freshoranges/saltandpepper_Screen Shot 2018-06-12 at 11.56.35 PM.png",
+      "sha256_rgb": "9e09053f4bb8b6c543a8297ab4938aa716eb09e4966651215120d0a70737befb",
+      "boxes": {
+        "apple": 0,
+        "defect": 0,
+        "orange": 1
+      }
+    },
+    {
+      "image": "train/images/fruit_113.jpg",
+      "original_split": "train",
+      "split": "train",
+      "width": 334,
+      "height": 306,
+      "source": "Datasets/test/freshoranges/saltandpepper_Screen Shot 2018-06-13 at 12.08.54 AM.png",
+      "sha256_rgb": "430e374a334c67d0f6541383bdfe8721b364410991ce2a71cdb04f5dfa9bb419",
+      "boxes": {
+        "apple": 0,
+        "defect": 0,
+        "orange": 1
+      }
+    },
+    {
+      "image": "train/images/fruit_115.jpg",
+      "original_split": "train",
+      "split": "train",
+      "width": 404,
+      "height": 364,
+      "source": "Datasets/test/freshoranges/saltandpepper_Screen Shot 2018-06-13 at 12.19.36 AM.png",
+      "sha256_rgb": "c3f25c3a6d4aafaf789dc35ab82a8e7aea205d1664cf7950b6a2a3f0bc8cbea2",
+      "boxes": {
+        "apple": 0,
+        "defect": 0,
+        "orange": 1
+      }
+    },
+    {
+      "image": "train/images/fruit_123.jpg",
+      "original_split": "valid",
+      "split": "train",
+      "width": 218,
+      "height": 240,
+      "source": "Datasets/test/freshoranges/vertical_flip_Screen Shot 2018-06-12 at 11.50.28 PM.png",
+      "sha256_rgb": "45c00704a5ebde963c54be34959705f4c57e9639f9b48dfa922a254c150e60d9",
+      "boxes": {
+        "apple": 0,
+        "defect": 0,
+        "orange": 1
+      }
+    },
+    {
+      "image": "test/images/fruit_131.jpg",
+      "original_split": "test",
+      "split": "test",
+      "width": 254,
+      "height": 280,
+      "source": "Datasets/test/freshoranges/vertical_flip_Screen Shot 2018-06-13 at 12.18.27 AM.png",
+      "sha256_rgb": "b15cde33afd29ef2ae62718d3bc1116ea8fbf944b31642720883b905423991b8",
+      "boxes": {
+        "apple": 0,
+        "defect": 0,
+        "orange": 1
+      }
+    },
+    {
+      "image": "train/images/fruit_202.jpg",
+      "original_split": "train",
+      "split": "train",
+      "width": 408,
+      "height": 390,
+      "source": "Datasets/test/rottenapples/Screen Shot 2018-06-07 at 2.46.32 PM.png",
+      "sha256_rgb": "284f7c38da298ba1b1a720a2bdb9f836fa6d90bfcb77b93a3ed5ab50bb22dc20",
+      "boxes": {
+        "apple": 1,
+        "defect": 2,
+        "orange": 0
+      }
+    },
+    {
+      "image": "train/images/fruit_203.jpg",
+      "original_split": "train",
+      "split": "train",
+      "width": 318,
+      "height": 330,
+      "source": "Datasets/test/rottenapples/Screen Shot 2018-06-07 at 2.56.47 PM.png",
+      "sha256_rgb": "49c389cb9318ec003367c3427ef478b4535310d9a62e5d2339ebf867041d30bd",
+      "boxes": {
+        "apple": 1,
+        "defect": 1,
+        "orange": 0
+      }
+    },
+    {
+      "image": "train/images/fruit_204.jpg",
+      "original_split": "train",
+      "split": "train",
+      "width": 482,
+      "height": 390,
+      "source": "Datasets/test/rottenapples/Screen Shot 2018-06-07 at 3.02.37 PM.png",
+      "sha256_rgb": "c28392c0162d81474cc47ad18f4f3763fb3347c07d3ea31e927d0dfe3b973769",
+      "boxes": {
+        "apple": 1,
+        "defect": 1,
+        "orange": 0
+      }
+    },
+    {
+      "image": "valid/images/fruit_206.jpg",
+      "original_split": "valid",
+      "split": "valid",
+      "width": 422,
+      "height": 344,
+      "source": "Datasets/test/rottenapples/Screen Shot 2018-06-08 at 2.29.20 PM.png",
+      "sha256_rgb": "b02a86f18534f62bb04ce27129e443429f2831ae6100f8b1456623e9e88e920b",
+      "boxes": {
+        "apple": 1,
+        "defect": 1,
+        "orange": 0
+      }
+    },
+    {
+      "image": "train/images/fruit_207.jpg",
+      "original_split": "train",
+      "split": "train",
+      "width": 332,
+      "height": 322,
+      "source": "Datasets/test/rottenapples/Screen Shot 2018-06-08 at 2.42.58 PM.png",
+      "sha256_rgb": "b6f0d04ff089870eb495bb751d76141c59d678404e058206cf2dce8a225c1786",
+      "boxes": {
+        "apple": 1,
+        "defect": 1,
+        "orange": 0
+      }
+    },
+    {
+      "image": "train/images/fruit_208.jpg",
+      "original_split": "train",
+      "split": "train",
+      "width": 280,
+      "height": 280,
+      "source": "Datasets/test/rottenapples/Screen Shot 2018-06-08 at 2.50.25 PM.png",
+      "sha256_rgb": "d832223e1c812c0d6b15e54ab7f3e8f8302e799a872db8b6f8fd682ea5251530",
+      "boxes": {
+        "apple": 1,
+        "defect": 2,
+        "orange": 0
+      }
+    },
+    {
+      "image": "train/images/fruit_212.jpg",
+      "original_split": "train",
+      "split": "train",
+      "width": 390,
+      "height": 374,
+      "source": "Datasets/test/rottenapples/saltandpepper_Screen Shot 2018-06-07 at 2.54.08 PM.png",
+      "sha256_rgb": "f0a6023c37409455efc251e90559af2a324165d2eff65d53e522c7c07854e0c4",
+      "boxes": {
+        "apple": 1,
+        "defect": 1,
+        "orange": 0
+      }
+    },
+    {
+      "image": "train/images/fruit_214.jpg",
+      "original_split": "train",
+      "split": "train",
+      "width": 370,
+      "height": 360,
+      "source": "Datasets/test/rottenapples/saltandpepper_Screen Shot 2018-06-08 at 2.26.14 PM.png",
+      "sha256_rgb": "cf969b4815fd32513b9371b6f34b5caabc9ef1fe68c04879549d442decd72326",
+      "boxes": {
+        "apple": 1,
+        "defect": 2,
+        "orange": 0
+      }
+    },
+    {
+      "image": "valid/images/fruit_215.jpg",
+      "original_split": "valid",
+      "split": "valid",
+      "width": 416,
+      "height": 352,
+      "source": "Datasets/test/rottenapples/saltandpepper_Screen Shot 2018-06-08 at 2.34.47 PM.png",
+      "sha256_rgb": "32a6ddb1db4f0024a2aa78cfb63603577114634d574cbc4d9f69686795ce927f",
+      "boxes": {
+        "apple": 1,
+        "defect": 1,
+        "orange": 0
+      }
+    },
+    {
+      "image": "test/images/fruit_226.jpg",
+      "original_split": "test",
+      "split": "test",
+      "width": 588,
+      "height": 440,
+      "source": "Datasets/test/rottenapples/vertical_flip_Screen Shot 2018-06-07 at 2.38.04 PM.png",
+      "sha256_rgb": "d30cbad9347e754cab1655783392deff44662c1ff82ec1dc812b9bfba4ac6520",
+      "boxes": {
+        "apple": 1,
+        "defect": 1,
+        "orange": 0
+      }
+    },
+    {
+      "image": "train/images/fruit_300.jpg",
+      "original_split": "train",
+      "split": "train",
+      "width": 542,
+      "height": 438,
+      "source": "Datasets/test/rottenoranges/Screen Shot 2018-06-12 at 11.19.01 PM.png",
+      "sha256_rgb": "3e35ea58f7f4ebf1eb30cfa2f078f01f1c733012955efe7b0c7da15dfa910137",
+      "boxes": {
+        "apple": 0,
+        "defect": 1,
+        "orange": 1
+      }
+    },
+    {
+      "image": "train/images/fruit_301.jpg",
+      "original_split": "train",
+      "split": "train",
+      "width": 312,
+      "height": 294,
+      "source": "Datasets/test/rottenoranges/Screen Shot 2018-06-12 at 11.21.54 PM.png",
+      "sha256_rgb": "f0f25d6f352aa8d370d1c0e299bf5b18b6f51724967b95761a4f8dd0c102e52a",
+      "boxes": {
+        "apple": 0,
+        "defect": 1,
+        "orange": 1
+      }
+    },
+    {
+      "image": "train/images/fruit_302.jpg",
+      "original_split": "train",
+      "split": "train",
+      "width": 544,
+      "height": 362,
+      "source": "Datasets/test/rottenoranges/Screen Shot 2018-06-12 at 11.25.25 PM.png",
+      "sha256_rgb": "a39fe6478b2062296443ff2f8389176a763b1f34a2267bfa169090d4efc4cf8e",
+      "boxes": {
+        "apple": 0,
+        "defect": 1,
+        "orange": 1
+      }
+    },
+    {
+      "image": "valid/images/fruit_303.jpg",
+      "original_split": "valid",
+      "split": "valid",
+      "width": 270,
+      "height": 220,
+      "source": "Datasets/test/rottenoranges/Screen Shot 2018-06-12 at 11.26.28 PM.png",
+      "sha256_rgb": "c59368cc254b396e1dcad8410bb95f3f2b646e93cd3402e4cb475d9cd66d64b4",
+      "boxes": {
+        "apple": 0,
+        "defect": 1,
+        "orange": 1
+      }
+    },
+    {
+      "image": "valid/images/fruit_304.jpg",
+      "original_split": "train",
+      "split": "valid",
+      "width": 488,
+      "height": 444,
+      "source": "Datasets/test/rottenoranges/Screen Shot 2018-06-12 at 11.29.44 PM.png",
+      "sha256_rgb": "35989fc234234db67c8d288301d6d45b0e5149d67dbf226b004d43b16e47db96",
+      "boxes": {
+        "apple": 0,
+        "defect": 2,
+        "orange": 1
+      }
+    },
+    {
+      "image": "train/images/fruit_305.jpg",
+      "original_split": "train",
+      "split": "train",
+      "width": 266,
+      "height": 240,
+      "source": "Datasets/test/rottenoranges/Screen Shot 2018-06-12 at 11.32.21 PM.png",
+      "sha256_rgb": "4a4645873ba24f26be055bc82933c62b121d12dbfa9d6dc96f5df6935a5b914e",
+      "boxes": {
+        "apple": 0,
+        "defect": 1,
+        "orange": 1
+      }
+    },
+    {
+      "image": "train/images/fruit_306.jpg",
+      "original_split": "train",
+      "split": "train",
+      "width": 534,
+      "height": 480,
+      "source": "Datasets/test/rottenoranges/Screen Shot 2018-06-12 at 11.38.13 PM.png",
+      "sha256_rgb": "2a289090d6d50c8102feafe2402a59094e7a982e2f661482ac1b58539c334d8c",
+      "boxes": {
+        "apple": 0,
+        "defect": 2,
+        "orange": 1
+      }
+    },
+    {
+      "image": "train/images/fruit_307.jpg",
+      "original_split": "valid",
+      "split": "train",
+      "width": 366,
+      "height": 306,
+      "source": "Datasets/test/rottenoranges/Screen Shot 2018-06-12 at 11.44.48 PM.png",
+      "sha256_rgb": "c2cc4e06b6b581d77c4c01d7c1011a660cbf33b3f917b463c378852ff0ff472a",
+      "boxes": {
+        "apple": 0,
+        "defect": 1,
+        "orange": 1
+      }
+    },
+    {
+      "image": "valid/images/fruit_308.jpg",
+      "original_split": "train",
+      "split": "valid",
+      "width": 344,
+      "height": 318,
+      "source": "Datasets/test/rottenoranges/saltandpepper_Screen Shot 2018-06-12 at 11.20.13 PM.png",
+      "sha256_rgb": "6e9bc10d69b73093f828b0323bb1281438dd2d06f507ee21f36b5526f4824664",
+      "boxes": {
+        "apple": 0,
+        "defect": 1,
+        "orange": 1
+      }
+    },
+    {
+      "image": "test/images/fruit_309.jpg",
+      "original_split": "test",
+      "split": "test",
+      "width": 298,
+      "height": 218,
+      "source": "Datasets/test/rottenoranges/saltandpepper_Screen Shot 2018-06-12 at 11.24.12 PM.png",
+      "sha256_rgb": "a6bb468c78e6408f95088c5c48981e644c7299147bf57bff4b2881cf545337fe",
+      "boxes": {
+        "apple": 0,
+        "defect": 1,
+        "orange": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+﻿run,factor,value,source,imgsz,epochs,train_s,map50,map50_95,weights_mb,weights
+v06_a,fliplr,0.0,yolov8n.pt,640,40,248.47,0.7558500584795321,0.5979765843014602,6.247,runs/lr6/v06_a/weights/best.pt
+v06_b,fliplr,0.5,yolov8n.pt,640,40,222.44,0.7026668229227703,0.5987208227178695,6.247,runs/lr6/v06_b/weights/best.pt

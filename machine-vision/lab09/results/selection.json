@@ -1,0 +1,19 @@
+{
+  "mode": "raw",
+  "split": "val",
+  "rule": [
+    "fewest false OCR reads",
+    "highest exact OCR rate",
+    "lowest CER",
+    "first in raw, otsu, adaptive on ties"
+  ],
+  "parameters": {
+    "psm": 7,
+    "lang": "eng",
+    "brightness": 1.0,
+    "blur": 0,
+    "resolution": 1.0,
+    "jpeg": 0,
+    "code_area": "full"
+  }
+}

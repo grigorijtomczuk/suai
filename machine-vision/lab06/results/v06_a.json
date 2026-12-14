@@ -1,0 +1,18 @@
+{
+  "run": "v06_a",
+  "factor": "fliplr",
+  "value": 0.0,
+  "source": "yolov8n.pt",
+  "imgsz": 640,
+  "epochs": 40,
+  "train_s": 248.47,
+  "map50": 0.7558500584795321,
+  "map50_95": 0.5979765843014602,
+  "ap_by_class": {
+    "apple": 0.7843078635014837,
+    "defect": 0.22954460759077183,
+    "orange": 0.7800772818121252
+  },
+  "weights_mb": 6.247,
+  "weights": "runs/lr6/v06_a/weights/best.pt"
+}

@@ -1,0 +1,29 @@
+{
+  "author": "Temponaut Timelapse",
+  "clips": [
+    {
+      "title": "Orange Timelapse",
+      "url": "https://www.youtube.com/watch?v=bPCPTUw3Oy4",
+      "source_start_s": 30,
+      "source_end_s": 50,
+      "test_start_s": 0
+    },
+    {
+      "title": "Rotting Apple",
+      "url": "https://www.youtube.com/watch?v=4K0HSF2IS7o",
+      "source_start_s": 215,
+      "source_end_s": 235,
+      "test_start_s": 20
+    }
+  ],
+  "output": "test_video.mp4",
+  "sha256": "2336d9a944a2f42de7adca397236cd15ac3e3737dba5006fb6d90d925d505bc2",
+  "encoding": {
+    "width": 640,
+    "height": 360,
+    "fps": 30,
+    "codec": "H.264",
+    "audio": false
+  },
+  "annotation": "Manual YOLO bounding boxes. Fruit bodies exclude stems and shadows. Separated visible spots were annotated separately; merged regions share a box."
+}

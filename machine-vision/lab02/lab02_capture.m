@@ -1,5 +1,4 @@
 function result = lab02_capture(videoFormat, deviceID, frameCount, out)
-% Capture adjacent frames through Image Acquisition Toolbox and macvideo.
 cam = imaqhwinfo('macvideo',deviceID);
 vid = videoinput('macvideo',deviceID,videoFormat);
 camCleanup = onCleanup(@() releaseCamera(vid));
@@ -80,6 +79,9 @@ result = struct('resolution',sz,'format',videoFormat,'frames',frameCount, ...
     'medianArea',100*median(area(used,:),1)/(w*h), ...
     'sampleArea',100*area(sampleFrame-1,:)/(w*h), ...
     'sampleFrame',sampleFrame);
+if isempty(out)
+    return
+end
 set(live,'CData',sample{2});
 set(maskView,'CData',sample{4});
 drawnow;

@@ -1,58 +1,51 @@
-function result = run_lab02(mode, modeNumbers)
-%RUN_LAB02 Reproduce the report or demonstrate live motion detection.
-%   run_lab02                 - calculations and recorded measurements
-%   run_lab02("preview", 1)   - standard Image Acquisition Toolbox preview
-%   run_lab02("live", 1)      - live preview and mask at 960 x 540
-%   run_lab02("live")         - live measurements for all three resolutions
+function result = run_lab02(mode, modeNumbers, options)
 
 arguments
-    mode (1,1) string {mustBeMember(mode,["report","preview","live"])} = "report"
+    mode (1,1) string {mustBeMember(mode,["preview","live"])} = "live"
     modeNumbers (1,:) double {mustBeNonempty,mustBeInteger,mustBeMember(modeNumbers,1:3)} = 1:3
+    options.SaveArtifacts (1,1) logical = false
 end
 
-folder = fileparts(mfilename('fullpath'));
 formats = ["YCbCr422_960x540"; "YCbCr422_1280x720"; "YCbCr422_1920x1080"];
 bytesPerPixel = 2;  % YCbCr 4:2:2, 8 bits per component
 reserve = 0.30;
 
 outputFolder = '';
-if mode ~= "report"
-    systemInfo = imaqhwinfo;
-    assert(ismember('macvideo',systemInfo.InstalledAdaptors), ...
-        'Адаптер macvideo отсутствует в списке imaqhwinfo.');
-    adaptor = imaqhwinfo('macvideo');
-    camera = find(strcmp({adaptor.DeviceInfo.DeviceName},'FaceTime HD Camera'),1);
-    assert(~isempty(camera),'FaceTime HD Camera не найдена.');
-    device = adaptor.DeviceInfo(camera);
-    assert(all(ismember(formats(modeNumbers),device.SupportedFormats)), ...
-        'Камера не поддерживает один из выбранных форматов.');
-    fprintf('%s, macvideo, DeviceID %d\n',device.DeviceName,device.DeviceID);
-    disp(device.SupportedFormats.');
-    if mode == "preview"
-        vid = videoinput('macvideo',device.DeviceID,char(formats(modeNumbers(1))));
-        cameraCleanup = onCleanup(@() delete(vid));
-        preview(vid);
-        pause(5);
-        stoppreview(vid);
-        closepreview(vid);
-        result = [];
-        return
-    end
+systemInfo = imaqhwinfo;
+assert(ismember('macvideo',systemInfo.InstalledAdaptors), ...
+    'Адаптер macvideo отсутствует в списке imaqhwinfo.');
+adaptor = imaqhwinfo('macvideo');
+camera = find(strcmp({adaptor.DeviceInfo.DeviceName},'FaceTime HD Camera'),1);
+assert(~isempty(camera),'FaceTime HD Camera не найдена.');
+device = adaptor.DeviceInfo(camera);
+assert(all(ismember(formats(modeNumbers),device.SupportedFormats)), ...
+    'Камера не поддерживает один из выбранных форматов.');
+fprintf('%s, macvideo, DeviceID %d\n',device.DeviceName,device.DeviceID);
+disp(device.SupportedFormats.');
+if mode == "preview"
+    vid = videoinput('macvideo',device.DeviceID,char(formats(modeNumbers(1))));
+    cameraCleanup = onCleanup(@() delete(vid));
+    preview(vid);
+    pause(5);
+    stoppreview(vid);
+    closepreview(vid);
+    result = [];
+    return
+end
+if options.SaveArtifacts
     outputFolder = tempname;
     mkdir(outputFolder);
     fprintf('Снимки и замеры: %s\n',outputFolder);
-    for k = 1:numel(modeNumbers)
-        videoFormat = char(formats(modeNumbers(k)));
-        measurements(k,1) = lab02_capture(videoFormat, ...
-            device.DeviceID, 150, outputFolder); %#ok<AGROW>
-    end
-    save(fullfile(outputFolder,'measurements.mat'),'measurements');
-    fprintf('Текущие замеры\n');
-else
-    recorded = jsondecode(fileread(fullfile(folder,'lab02_measurements.json')));
-    measurements = recorded(modeNumbers);
-    fprintf('Замеры из отчета, 150 кадров на режим\n');
 end
+for k = 1:numel(modeNumbers)
+    videoFormat = char(formats(modeNumbers(k)));
+    measurements(k,1) = lab02_capture(videoFormat, ...
+        device.DeviceID, 150, outputFolder); %#ok<AGROW>
+end
+if options.SaveArtifacts
+    save(fullfile(outputFolder,'measurements.mat'),'measurements');
+end
+fprintf('Текущие замеры\n');
 
 selected = reshape([measurements.resolution],2,[]).';
 resolutionLabel = compose("%d × %d", selected(:,1), selected(:,2));

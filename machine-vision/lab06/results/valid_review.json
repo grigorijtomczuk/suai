@@ -1,0 +1,427 @@
+{
+  "conf": 0.25,
+  "iou": 0.5,
+  "frames": [
+    {
+      "image": "fruit_004",
+      "events": [
+        {
+          "type": "match",
+          "expected": "apple",
+          "predicted": "apple",
+          "iou": 0.9469,
+          "confidence": 0.9908
+        }
+      ],
+      "reference": [
+        {
+          "class_id": 0,
+          "box": [
+            19.0,
+            57.99999999999998,
+            262.0,
+            290.0
+          ]
+        }
+      ],
+      "prediction": [
+        {
+          "class_id": 0,
+          "confidence": 0.9908,
+          "box": [
+            22.45229148864746,
+            52.004676818847656,
+            263.8258972167969,
+            291.83551025390625
+          ]
+        }
+      ]
+    },
+    {
+      "image": "fruit_008",
+      "events": [
+        {
+          "type": "match",
+          "expected": "apple",
+          "predicted": "apple",
+          "iou": 0.9596,
+          "confidence": 0.9476
+        },
+        {
+          "type": "extra",
+          "predicted": "orange",
+          "confidence": 0.3132
+        }
+      ],
+      "reference": [
+        {
+          "class_id": 0,
+          "box": [
+            33.00000000000001,
+            24.5,
+            375.0,
+            354.5
+          ]
+        }
+      ],
+      "prediction": [
+        {
+          "class_id": 0,
+          "confidence": 0.9476,
+          "box": [
+            35.74213409423828,
+            25.464820861816406,
+            371.974853515625,
+            347.568359375
+          ]
+        },
+        {
+          "class_id": 2,
+          "confidence": 0.3132,
+          "box": [
+            35.46469497680664,
+            25.39227294921875,
+            373.71075439453125,
+            291.64178466796875
+          ]
+        }
+      ]
+    },
+    {
+      "image": "fruit_105",
+      "events": [
+        {
+          "type": "match",
+          "expected": "orange",
+          "predicted": "orange",
+          "iou": 0.971,
+          "confidence": 0.9953
+        }
+      ],
+      "reference": [
+        {
+          "class_id": 2,
+          "box": [
+            11.00000000000001,
+            9.500000000000016,
+            399.0,
+            338.5
+          ]
+        }
+      ],
+      "prediction": [
+        {
+          "class_id": 2,
+          "confidence": 0.9953,
+          "box": [
+            18.47951316833496,
+            10.64013671875,
+            400.7835998535156,
+            337.8674621582031
+          ]
+        }
+      ]
+    },
+    {
+      "image": "fruit_206",
+      "events": [
+        {
+          "type": "match",
+          "expected": "apple",
+          "predicted": "apple",
+          "iou": 0.9423,
+          "confidence": 0.4306
+        },
+        {
+          "type": "miss",
+          "expected": "defect",
+          "best_same_iou": 0.0
+        },
+        {
+          "type": "extra",
+          "predicted": "orange",
+          "confidence": 0.5569
+        }
+      ],
+      "reference": [
+        {
+          "class_id": 0,
+          "box": [
+            56.50000000000001,
+            34.0,
+            365.49999999999994,
+            321.00000000000006
+          ]
+        },
+        {
+          "class_id": 1,
+          "box": [
+            123.5,
+            66.50000000000001,
+            295.5,
+            222.5
+          ]
+        }
+      ],
+      "prediction": [
+        {
+          "class_id": 2,
+          "confidence": 0.5569,
+          "box": [
+            60.47385787963867,
+            37.704505920410156,
+            367.3826599121094,
+            320.4567565917969
+          ]
+        },
+        {
+          "class_id": 0,
+          "confidence": 0.4306,
+          "box": [
+            61.04397964477539,
+            42.98940658569336,
+            367.3908996582031,
+            319.0766296386719
+          ]
+        }
+      ]
+    },
+    {
+      "image": "fruit_215",
+      "events": [
+        {
+          "type": "match",
+          "expected": "defect",
+          "predicted": "defect",
+          "iou": 0.8807,
+          "confidence": 0.2543
+        },
+        {
+          "type": "wrong_class",
+          "expected": "apple",
+          "predicted": "orange",
+          "iou": 0.8796,
+          "confidence": 0.9346
+        }
+      ],
+      "reference": [
+        {
+          "class_id": 0,
+          "box": [
+            36.000000000000014,
+            37.49999999999999,
+            349.0,
+            335.5
+          ]
+        },
+        {
+          "class_id": 1,
+          "box": [
+            113.99999999999999,
+            187.5,
+            254.99999999999997,
+            321.5
+          ]
+        }
+      ],
+      "prediction": [
+        {
+          "class_id": 2,
+          "confidence": 0.9346,
+          "box": [
+            39.45789337158203,
+            29.92023277282715,
+            328.0086975097656,
+            343.4608154296875
+          ]
+        },
+        {
+          "class_id": 1,
+          "confidence": 0.2543,
+          "box": [
+            117.39347076416016,
+            194.33392333984375,
+            258.1266174316406,
+            317.72039794921875
+          ]
+        }
+      ]
+    },
+    {
+      "image": "fruit_303",
+      "events": [
+        {
+          "type": "match",
+          "expected": "orange",
+          "predicted": "orange",
+          "iou": 0.8987,
+          "confidence": 0.8518
+        },
+        {
+          "type": "miss",
+          "expected": "defect",
+          "best_same_iou": 0.0
+        }
+      ],
+      "reference": [
+        {
+          "class_id": 2,
+          "box": [
+            30.499999999999993,
+            17.999999999999993,
+            241.49999999999997,
+            198.0
+          ]
+        },
+        {
+          "class_id": 1,
+          "box": [
+            82.5,
+            17.999999999999993,
+            239.5,
+            195.0
+          ]
+        }
+      ],
+      "prediction": [
+        {
+          "class_id": 2,
+          "confidence": 0.8518,
+          "box": [
+            28.869495391845703,
+            8.46500015258789,
+            246.61688232421875,
+            202.5466766357422
+          ]
+        }
+      ]
+    },
+    {
+      "image": "fruit_304",
+      "events": [
+        {
+          "type": "match",
+          "expected": "orange",
+          "predicted": "orange",
+          "iou": 0.9411,
+          "confidence": 0.5791
+        },
+        {
+          "type": "miss",
+          "expected": "defect",
+          "best_same_iou": 0.0
+        },
+        {
+          "type": "miss",
+          "expected": "defect",
+          "best_same_iou": 0.0
+        },
+        {
+          "type": "extra",
+          "predicted": "apple",
+          "confidence": 0.453
+        }
+      ],
+      "reference": [
+        {
+          "class_id": 2,
+          "box": [
+            28.999999999999993,
+            9.000000000000007,
+            452.0,
+            420.0
+          ]
+        },
+        {
+          "class_id": 1,
+          "box": [
+            64.99999999999997,
+            62.00000000000001,
+            377.0,
+            305.0
+          ]
+        },
+        {
+          "class_id": 1,
+          "box": [
+            335.0,
+            305.0,
+            390.0,
+            364.0
+          ]
+        }
+      ],
+      "prediction": [
+        {
+          "class_id": 2,
+          "confidence": 0.5791,
+          "box": [
+            23.063438415527344,
+            16.639291763305664,
+            462.4045104980469,
+            418.0056457519531
+          ]
+        },
+        {
+          "class_id": 0,
+          "confidence": 0.453,
+          "box": [
+            20.89289093017578,
+            12.21312427520752,
+            458.8056335449219,
+            420.1585388183594
+          ]
+        }
+      ]
+    },
+    {
+      "image": "fruit_308",
+      "events": [
+        {
+          "type": "match",
+          "expected": "orange",
+          "predicted": "orange",
+          "iou": 0.9125,
+          "confidence": 0.9931
+        },
+        {
+          "type": "miss",
+          "expected": "defect",
+          "best_same_iou": 0.0
+        }
+      ],
+      "reference": [
+        {
+          "class_id": 2,
+          "box": [
+            16.00000000000001,
+            19.499999999999996,
+            310.0,
+            290.5
+          ]
+        },
+        {
+          "class_id": 1,
+          "box": [
+            21.0,
+            20.999999999999996,
+            211.0,
+            267.0
+          ]
+        }
+      ],
+      "prediction": [
+        {
+          "class_id": 2,
+          "confidence": 0.9931,
+          "box": [
+            15.09658432006836,
+            21.937931060791016,
+            315.4304504394531,
+            307.6570129394531
+          ]
+        }
+      ]
+    }
+  ]
+}
