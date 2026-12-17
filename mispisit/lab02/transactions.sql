@@ -37,6 +37,11 @@ START TRANSACTION;
 INSERT INTO Sale (apartment_id, agent_id, price, sold_on)
 VALUES (104, 1, 6700000.00, NULL);
 
+-- insert_sale_serial
+START TRANSACTION;
+INSERT INTO Sale (apartment_id, agent_id, price, sold_on)
+VALUES (105, 1, 6800000.00, NULL);
+
 -- take_101
 START TRANSACTION;
 UPDATE Sale SET price = price + 10 WHERE apartment_id = 101;

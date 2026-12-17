@@ -1,0 +1,5 @@
+SET SESSION sql_log_bin = 0;
+CREATE USER IF NOT EXISTS 'rental_repl'@'%'
+    IDENTIFIED BY '__REPLICATION_PASSWORD__' REQUIRE SSL;
+GRANT REPLICATION SLAVE ON *.* TO 'rental_repl'@'%';
+SET SESSION sql_log_bin = 1;

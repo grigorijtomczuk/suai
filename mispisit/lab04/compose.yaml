@@ -1,0 +1,44 @@
+name: mispisit-lab04
+
+x-mysql: &mysql
+  image: mysql:8.0
+  environment:
+    MYSQL_ROOT_PASSWORD: ${LAB04_ROOT_PASSWORD:?run python3 run.py first}
+    MYSQL_ROOT_HOST: localhost
+    LAB04_VIEWER_PASSWORD: ${LAB04_VIEWER_PASSWORD:?run python3 run.py first}
+  command:
+    - --innodb-buffer-pool-size=64M
+    - --skip-log-bin
+    - --mysqlx=OFF
+  healthcheck:
+    test:
+      - CMD-SHELL
+      - test "$$(MYSQL_PWD="$$MYSQL_ROOT_PASSWORD" mysql -uroot -Nse 'SELECT @@skip_networking')" = 0
+    interval: 2s
+    timeout: 3s
+    retries: 45
+
+services:
+  office:
+    <<: *mysql
+    ports:
+      - "127.0.0.1:${LAB04_OFFICE_PORT:-3313}:3306"
+    volumes:
+      - office-data:/var/lib/mysql
+  north:
+    <<: *mysql
+    ports:
+      - "127.0.0.1:${LAB04_NORTH_PORT:-3314}:3306"
+    volumes:
+      - north-data:/var/lib/mysql
+  south:
+    <<: *mysql
+    ports:
+      - "127.0.0.1:${LAB04_SOUTH_PORT:-3315}:3306"
+    volumes:
+      - south-data:/var/lib/mysql
+
+volumes:
+  office-data:
+  north-data:
+  south-data:

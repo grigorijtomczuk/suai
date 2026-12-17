@@ -1,0 +1,54 @@
+Сервер 8.0.46
+Соединения A=13, B=14, наблюдатель=15
+
+Грязное чтение, READ UNCOMMITTED	6200000.00 → 6000000.00
+
+Грязное чтение, READ COMMITTED	6000000.00 → 6000000.00
+
+Неповторяемое чтение, READ COMMITTED	6000000.00 → 6200000.00
+
+Неповторяемое чтение, REPEATABLE READ	6000000.00 → 6000000.00
+
+Фантом, READ COMMITTED	101, 102 → 101, 102, 104
+
+Фантом, REPEATABLE READ	101, 102 → 101, 102
+
+Ожидание блокировки записи
+WAIT	waiting_id	blocking_id	index	requested_mode	requested_key	held_mode	held_key
+WAIT	13	14	PRIMARY	S,REC_NOT_GAP	101	X,REC_NOT_GAP	101
+LOCK	connection_id	table	index	type	mode	status	key
+LOCK	13	Sale	PRIMARY	RECORD	S,REC_NOT_GAP	WAITING	101
+LOCK	13	Sale	NULL	TABLE	IS	GRANTED	NULL
+LOCK	14	Sale	PRIMARY	RECORD	X,REC_NOT_GAP	GRANTED	101
+LOCK	14	Sale	NULL	TABLE	IX	GRANTED	NULL
+После ROLLBACK B цена для A	6000000.00
+
+Ожидание блокировки диапазона, SERIALIZABLE
+WAIT	waiting_id	blocking_id	index	requested_mode	requested_key	held_mode	held_key
+WAIT	14	13	ix_sale_price	X,GAP,INSERT_INTENTION	0x80007A120000, 103	S	0x80007A120000, 103
+LOCK	connection_id	table	index	type	mode	status	key
+LOCK	13	Sale	ix_sale_price	RECORD	S	GRANTED	0x80005B8D8000, 101
+LOCK	13	Sale	ix_sale_price	RECORD	S	GRANTED	0x8000632EA000, 102
+LOCK	13	Sale	ix_sale_price	RECORD	S	GRANTED	0x80007A120000, 103
+LOCK	13	Sale	PRIMARY	RECORD	S,REC_NOT_GAP	GRANTED	101
+LOCK	13	Sale	PRIMARY	RECORD	S,REC_NOT_GAP	GRANTED	102
+LOCK	13	Sale	NULL	TABLE	IS	GRANTED	NULL
+LOCK	14	Sale	ix_sale_price	RECORD	X,GAP,INSERT_INTENTION	WAITING	0x80007A120000, 103
+LOCK	14	Sale	NULL	TABLE	IX	GRANTED	NULL
+Фантом, SERIALIZABLE	101, 102 → 101, 102, 105
+
+Тупик перед замыканием цикла
+WAIT	waiting_id	blocking_id	index	requested_mode	requested_key	held_mode	held_key
+WAIT	13	14	PRIMARY	X,REC_NOT_GAP	102	X,REC_NOT_GAP	102
+LOCK	connection_id	table	index	type	mode	status	key
+LOCK	13	Sale	PRIMARY	RECORD	X,REC_NOT_GAP	GRANTED	101
+LOCK	13	Sale	PRIMARY	RECORD	X,REC_NOT_GAP	WAITING	102
+LOCK	13	Sale	NULL	TABLE	IX	GRANTED	NULL
+LOCK	14	Sale	PRIMARY	RECORD	X,REC_NOT_GAP	GRANTED	102
+LOCK	14	Sale	NULL	TABLE	IX	GRANTED	NULL
+Жертва	B
+ERROR 1213 (40001) at line 47: Deadlock found when trying to get lock; try restarting transaction
+Цены после COMMIT выжившей транзакции
+101	6000010.00
+102	6500010.00
+103	8000000.00
