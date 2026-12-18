@@ -1,0 +1,10 @@
+[
+  {"pair":[["requirements.txt",1],["design.txt",1]],"issue":true,"type":"specification_divergence","note":"Один публичный каталог, заявлены разные максимумы."},
+  {"pair":[["requirements.txt",2],["design.txt",2]],"issue":true,"type":"contradiction","note":"Все сотрудники против ни одного при одинаковой области."},
+  {"pair":[["requirements.txt",3],["design.txt",3]],"issue":false,"type":"equivalent","note":"Десятичные единицы эквивалентны."},
+  {"pair":[["requirements.txt",4],["design.txt",4]],"issue":false,"type":"different_scope","note":"Рабочий и тестовый контуры различаются."},
+  {"pair":[["requirements.txt",5],["design.txt",5]],"issue":false,"type":"paraphrase","note":"Повторный вход после истечения сессии."},
+  {"pair":[["requirements.txt",6],["design.txt",6]],"issue":false,"type":"equivalent","note":"Совпадают время и часовой пояс."},
+  {"pair":[["requirements.txt",7],["design.txt",7]],"issue":false,"type":"independent","note":"Срок хранения черновика и журналирование независимы."},
+  {"pair":[["requirements.txt",8],["design.txt",8]],"issue":true,"type":"contradiction","note":"Разные права на удаление одного журнала."}
+]

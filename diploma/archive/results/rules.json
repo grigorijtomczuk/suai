@@ -1,0 +1,39 @@
+{
+  "mode": "rules",
+  "k": 3,
+  "threshold": 0.8,
+  "device": null,
+  "checkpoint": null,
+  "revision": null,
+  "fragments": 16,
+  "candidates": 18,
+  "setup_seconds": 0.00039237500095623545,
+  "diagnosis_seconds": 0.0001604999997653067,
+  "findings": [
+    {
+      "left": {
+        "document": "/Users/grigorijtomczuk/Desktop/suai/diploma/research/corpus/requirements.txt",
+        "line": 1,
+        "text": "Максимальное время отклика публичного каталога: 2 с."
+      },
+      "right": {
+        "document": "/Users/grigorijtomczuk/Desktop/suai/diploma/research/corpus/design.txt",
+        "line": 1,
+        "text": "Максимальное время отклика публичного каталога: 5000 мс."
+      },
+      "similarity": 0.7772702716748084,
+      "kind": "specification_divergence",
+      "method": "declared_maximum",
+      "explanation": "Два источника задают разные максимумы для одного параметра."
+    }
+  ],
+  "metrics": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.3333333333333333,
+    "f1": 0.5
+  },
+  "candidate_recall": 1.0
+}

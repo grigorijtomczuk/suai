@@ -1,0 +1,155 @@
+{
+  "mode": "hybrid",
+  "k": 3,
+  "threshold": 0.8,
+  "device": "cpu",
+  "checkpoint": "cointegrated/rubert-base-cased-nli-threeway",
+  "revision": "920cbb52ef830e94461bf141ec2119979b6049e2",
+  "fragments": 16,
+  "candidates": 18,
+  "setup_seconds": 0.6513797910010908,
+  "diagnosis_seconds": 0.9973442090013123,
+  "findings": [
+    {
+      "left": {
+        "document": "/Users/grigorijtomczuk/Desktop/suai/diploma/research/corpus/requirements.txt",
+        "line": 1,
+        "text": "Максимальное время отклика публичного каталога: 2 с."
+      },
+      "right": {
+        "document": "/Users/grigorijtomczuk/Desktop/suai/diploma/research/corpus/design.txt",
+        "line": 1,
+        "text": "Максимальное время отклика публичного каталога: 5000 мс."
+      },
+      "similarity": 0.7772702716748084,
+      "kind": "specification_divergence",
+      "method": "declared_maximum",
+      "explanation": "Два источника задают разные максимумы для одного параметра."
+    },
+    {
+      "left": {
+        "document": "/Users/grigorijtomczuk/Desktop/suai/diploma/research/corpus/requirements.txt",
+        "line": 2,
+        "text": "Все сотрудники имеют доступ к архиву договоров."
+      },
+      "right": {
+        "document": "/Users/grigorijtomczuk/Desktop/suai/diploma/research/corpus/design.txt",
+        "line": 2,
+        "text": "Ни один сотрудник не имеет доступа к архиву договоров."
+      },
+      "similarity": 0.32044851979690003,
+      "kind": "potential_contradiction",
+      "method": "bidirectional_nli",
+      "score": 0.997811496257782,
+      "scores": [
+        {
+          "entailment": 0.0007010094705037773,
+          "contradiction": 0.9983657002449036,
+          "neutral": 0.0009333235793747008
+        },
+        {
+          "entailment": 0.000937319069635123,
+          "contradiction": 0.997811496257782,
+          "neutral": 0.00125126785133034
+        }
+      ],
+      "explanation": "Обе ориентации пары превысили порог оценки противоречия."
+    },
+    {
+      "left": {
+        "document": "/Users/grigorijtomczuk/Desktop/suai/diploma/research/corpus/requirements.txt",
+        "line": 4,
+        "text": "Платежи банковской картой в тестовом контуре отключены."
+      },
+      "right": {
+        "document": "/Users/grigorijtomczuk/Desktop/suai/diploma/research/corpus/design.txt",
+        "line": 4,
+        "text": "В рабочем контуре включены платежи банковской картой."
+      },
+      "similarity": 0.6258620779630228,
+      "kind": "potential_contradiction",
+      "method": "bidirectional_nli",
+      "score": 0.9016852974891663,
+      "scores": [
+        {
+          "entailment": 0.030925080180168152,
+          "contradiction": 0.9568723440170288,
+          "neutral": 0.012202512472867966
+        },
+        {
+          "entailment": 0.013062376528978348,
+          "contradiction": 0.9016852974891663,
+          "neutral": 0.08525235950946808
+        }
+      ],
+      "explanation": "Обе ориентации пары превысили порог оценки противоречия."
+    },
+    {
+      "left": {
+        "document": "/Users/grigorijtomczuk/Desktop/suai/diploma/research/corpus/requirements.txt",
+        "line": 7,
+        "text": "Максимальное время хранения черновика: 5 мин."
+      },
+      "right": {
+        "document": "/Users/grigorijtomczuk/Desktop/suai/diploma/research/corpus/design.txt",
+        "line": 1,
+        "text": "Максимальное время отклика публичного каталога: 5000 мс."
+      },
+      "similarity": 0.2791955542169652,
+      "kind": "potential_contradiction",
+      "method": "bidirectional_nli",
+      "score": 0.9567744731903076,
+      "scores": [
+        {
+          "entailment": 0.0012284371769055724,
+          "contradiction": 0.9755326509475708,
+          "neutral": 0.023239029571413994
+        },
+        {
+          "entailment": 0.0028693461790680885,
+          "contradiction": 0.9567744731903076,
+          "neutral": 0.04035620763897896
+        }
+      ],
+      "explanation": "Обе ориентации пары превысили порог оценки противоречия."
+    },
+    {
+      "left": {
+        "document": "/Users/grigorijtomczuk/Desktop/suai/diploma/research/corpus/requirements.txt",
+        "line": 8,
+        "text": "Только администратор может удалить журнал аудита."
+      },
+      "right": {
+        "document": "/Users/grigorijtomczuk/Desktop/suai/diploma/research/corpus/design.txt",
+        "line": 8,
+        "text": "Удалить журнал аудита может любой сотрудник без административной роли."
+      },
+      "similarity": 0.47192795346207567,
+      "kind": "potential_contradiction",
+      "method": "bidirectional_nli",
+      "score": 0.9746184349060059,
+      "scores": [
+        {
+          "entailment": 0.02068258635699749,
+          "contradiction": 0.9746184349060059,
+          "neutral": 0.004699020646512508
+        },
+        {
+          "entailment": 0.014091117307543755,
+          "contradiction": 0.9780279397964478,
+          "neutral": 0.00788096897304058
+        }
+      ],
+      "explanation": "Обе ориентации пары превысили порог оценки противоречия."
+    }
+  ],
+  "metrics": {
+    "tp": 3,
+    "fp": 2,
+    "fn": 0,
+    "precision": 0.6,
+    "recall": 1.0,
+    "f1": 0.75
+  },
+  "candidate_recall": 1.0
+}
