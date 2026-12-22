@@ -1,0 +1,10 @@
+SET SESSION sql_log_bin=0;
+CREATE USER 'kvartal_repl'@'%' IDENTIFIED BY 'kvartal-demo-repl' REQUIRE SSL;
+GRANT REPLICATION SLAVE ON *.* TO 'kvartal_repl'@'%';
+CREATE USER 'kvartal_tests'@'%' IDENTIFIED BY 'kvartal-demo-tests';
+GRANT ALL ON `kvtest\_%`.* TO 'kvartal_tests'@'%';
+SET GLOBAL log_bin_trust_function_creators=ON;
+CREATE USER 'kvartal_backup'@'%' IDENTIFIED BY 'kvartal-demo-backup' REQUIRE SSL;
+GRANT SELECT, SHOW VIEW, TRIGGER, EVENT ON kvartal.* TO 'kvartal_backup'@'%';
+GRANT SHOW_ROUTINE ON *.* TO 'kvartal_backup'@'%';
+GRANT INSERT ON kvartal.* TO 'kvartal_backup'@'%';

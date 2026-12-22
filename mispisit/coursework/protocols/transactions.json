@@ -1,0 +1,20 @@
+{
+  "version": "8.0.46",
+  "comparisons": [
+    {
+      "level": "READ COMMITTED",
+      "before": 46000,
+      "after": 47000,
+      "afterCommit": 47000
+    },
+    {
+      "level": "REPEATABLE READ",
+      "before": 47000,
+      "after": 47000,
+      "afterCommit": 48000
+    }
+  ],
+  "lockWait": "ER_LOCK_WAIT_TIMEOUT",
+  "afterRollback": 48000,
+  "overlap": "Отклонен после COMMIT первой транзакции"
+}

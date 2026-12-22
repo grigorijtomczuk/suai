@@ -1,0 +1,79 @@
+name: kvartal
+x-mysql: &mysql
+  image: mysql:8.0
+  healthcheck:
+    test: ["CMD-SHELL", "test \"$$(MYSQL_PWD=$$MYSQL_ROOT_PASSWORD mysql -uroot -Nse 'SELECT @@skip_networking')\" = 0"]
+    interval: 2s
+    timeout: 3s
+    retries: 60
+services:
+  backup:
+    image: mysql:8.0
+    entrypoint: ["/bin/sh", "/backup.sh"]
+    environment:
+      BACKUP_PASSWORD: kvartal-demo-backup
+    depends_on:
+      office: {condition: service_healthy}
+    volumes:
+      - ./db/backup/backup.sh:/backup.sh:ro
+      - backup-data:/backups
+  app:
+    build: .
+    image: kvartal-coursework-app
+    environment:
+      HOST: 0.0.0.0
+      MYSQL_HOST: office
+      MYSQL_PORT: 3306
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-kvartal-demo-app}
+      REPLICA_HOST: replica
+      DELIVERY_URL: http://delivery:8080
+    depends_on:
+      office: {condition: service_healthy}
+      replica: {condition: service_healthy}
+      delivery: {condition: service_started}
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8077/api/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    ports:
+      - "127.0.0.1:${KVARTAL_HTTP_PORT:-8077}:8077"
+  delivery:
+    build: .
+    image: kvartal-coursework-app
+    command: ["node", "app/delivery/server.mjs"]
+    environment:
+      HOST: 0.0.0.0
+      DELIVERY_INBOX: /inbox
+    volumes:
+      - delivery-data:/inbox
+  office:
+    <<: *mysql
+    command: [--server-id=55, --gtid-mode=ON, --enforce-gtid-consistency=ON, --log-bin=office-bin, --binlog-format=ROW, --log-bin-trust-function-creators=ON]
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-kvartal-demo-root}
+      MYSQL_DATABASE: kvartal
+      MYSQL_USER: kvartal
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-kvartal-demo-app}
+    volumes:
+      - office-data:/var/lib/mysql
+      - ./db/replication/01-office.sql:/docker-entrypoint-initdb.d/01-office.sql:ro
+    ports:
+      - "127.0.0.1:${KVARTAL_MYSQL_PORT:-3355}:3306"
+  replica:
+    <<: *mysql
+    depends_on:
+      office: {condition: service_healthy}
+    command: [--server-id=56, --gtid-mode=ON, --enforce-gtid-consistency=ON, --log-replica-updates=OFF, --relay-log-recovery=ON, --replicate-do-db=kvartal]
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-kvartal-demo-root}
+    volumes:
+      - replica-data:/var/lib/mysql
+      - ./db/replication/01-replica.sql:/docker-entrypoint-initdb.d/01-replica.sql:ro
+    ports:
+      - "127.0.0.1:${KVARTAL_REPLICA_PORT:-3356}:3306"
+volumes:
+  backup-data:
+  delivery-data:
+  office-data:
+  replica-data:

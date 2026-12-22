@@ -1,0 +1,12 @@
+           Replica_IO_Running: Yes
+          Replica_SQL_Running: Yes
+               Last_SQL_Error: 
+                Auto_Position: 1
+SQL-поток остановлен. Строка: офис 1, реплика 0.
+После возобновления и ожидания GTID: офис 1, реплика 1.
+ERROR 1290 (HY000) at line 1: The MySQL server is running with the --super-read-only option so it cannot execute this statement
+Удаление пробной строки применено на реплике.
+           Replica_IO_Running: Yes
+          Replica_SQL_Running: Yes
+               Last_SQL_Error: 
+                Auto_Position: 1

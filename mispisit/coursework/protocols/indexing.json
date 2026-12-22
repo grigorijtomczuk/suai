@@ -1,0 +1,22 @@
+{
+  "version": "8.0.46",
+  "generated": 10000,
+  "iterations": 100,
+  "matched": 67,
+  "index": {
+    "type": "range",
+    "key": "ix_property_filter",
+    "rows": 67,
+    "medianMs": 1.322,
+    "p95Ms": 4.582,
+    "plan": "-> Sort: property.id  (cost=25.9 rows=67) (actual time=0.268..0.274 rows=67 loops=1)\n    -> Filter: (property.rooms >= 1)  (cost=25.9 rows=67) (actual time=0.0378..0.234 rows=67 loops=1)\n        -> Index range scan on property using ix_property_filter over (node = 'office' AND district = 'N' AND status = 'available' AND rent <= 40000), with index condition: ((property.`status` = 'available') and (property.district = 'N') and (property.node = 'office') and (property.rent <= 40000))  (cost=25.9 rows=67) (actual time=0.0373..0.23 rows=67 loops=1)\n"
+  },
+  "excluded": {
+    "type": "ref",
+    "key": "PRIMARY",
+    "rows": 5459,
+    "medianMs": 6.028,
+    "p95Ms": 9.516,
+    "plan": "-> Filter: ((property.`status` = 'available') and (property.district = 'N') and (property.rent <= 40000) and (property.rooms >= 1))  (cost=3.98 rows=6.06) (actual time=0.0459..4.85 rows=67 loops=1)\n    -> Index lookup on property using PRIMARY (node='office')  (cost=3.98 rows=5459) (actual time=0.0186..4.12 rows=10004 loops=1)\n"
+  }
+}

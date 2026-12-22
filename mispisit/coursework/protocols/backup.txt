@@ -1,0 +1,10 @@
+Table	Op	Msg_type	Msg_text
+kvrestore_20261221202828.property	check	status	OK
+kvrestore_20261221202828.rental_request	check	status	OK
+kvrestore_20261221202828.viewing	check	status	OK
+kvrestore_20261221202828.deal	check	status	OK
+accounts
+5
+office_offers
+4
+Копия kvartal-20261221T202825Z.sql восстановлена в kvrestore_20261221202828

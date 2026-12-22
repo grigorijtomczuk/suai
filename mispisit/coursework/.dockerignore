@@ -1,0 +1,17 @@
+**
+!Dockerfile
+!app/
+!app/package*.json
+!app/src/
+!app/src/**
+!app/public/
+!app/public/**
+!app/delivery/
+!app/delivery/**
+!db/
+!db/schema/
+!db/schema/**
+!db/seed/
+!db/seed/**
+!db/synchronization/
+!db/synchronization/**
